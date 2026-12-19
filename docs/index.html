@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+  <title>KINETIK Arena · 中德仿真足球机器人对抗赛</title>
+  <link rel="icon" href="./logo.jpg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./tree.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./tree.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="./" aria-label="KINETIK Arena"><span class="symbol"><img src="./logo.jpg" alt=""></span>KINETIK <em>Arena</em></a>
+  <nav>
+    <a href="#bracket" data-draw data-key="draw">晋级图</a>
+    <a href="./rules.html?lang=zh" data-book data-key="rules">规则书</a>
+    <a href="#players" data-key="team">参赛资料</a>
+    <a hidden data-route="team" data-key="workspace">队伍空间</a>
+  </nav>
+  <div class="languages" hidden>
+    <button type="button" lang="zh-CN" aria-pressed="true">中文</button>
+    <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    <button type="button" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <img class="action" src="./hero.webp" alt="" fetchpriority="high">
+    <div class="lead">
+      <h1><span data-key="line1">中德仿真足球</span> <span data-key="line2">机器人对抗赛</span></h1>
+      <div class="actions">
+        <a class="cta primary" href="./exhibition.mp4" data-clip data-closed><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1v14l12-7Z"/></svg><span data-key="watch">观看示范赛</span></a>
+        <a class="cta primary" hidden data-route="arena" data-key="live">观赛中心</a>
+        <a class="cta secondary" href="#players" data-closed data-key="start">参赛准备</a>
+        <a class="cta secondary" hidden data-route="team" data-key="workspace">队伍空间</a>
+      </div>
+    </div>
+  </section>
+  <details class="format">
+    <summary><span data-key="format">赛制</span><span aria-hidden="true"></span></summary>
+    <dl>
+      <dt data-key="game">比赛形式</dt><dd data-key="gameText">每队各派一名进攻球员和一名防守球员。两端各用一球，同时进行攻防，互不干扰。</dd>
+      <dt data-key="score">计分与决胜</dt><dd data-key="scoreText">常规时间为 5 分钟仿真时间，进球多者胜。平局时双方各攻一次，依次比较是否进球、进球用时和球距目标球门的最近距离。</dd>
+      <dt data-key="advance">晋级与名次</dt><dd data-key="advanceText">单败淘汰。半决赛胜者角逐冠军，败者争夺季军。其余队伍按止步轮次并列，不再进行排位赛。</dd>
+    </dl>
+    <a data-book class="text-link" href="./rules.html?lang=zh" data-key="full">阅读完整规则书</a>
+  </details>
+  <section id="bracket" class="draw-section">
+    <div class="section-title"><h2 data-key="draw">晋级图</h2><span data-key="pending">待抽签</span></div>
+    <div id="path"></div>
+  </section>
+  <section id="players">
+    <div>
+      <h2 data-key="team">参赛资料</h2>
+      <div class="downloads">
+        <a href="./downloads/KINETIK-python.zip" download><b>Python 3.10</b><span data-key="zip">下载模板</span></a>
+        <a href="./downloads/KINETIK-cpp.zip" download><b>C++17</b><span data-key="zip">下载模板</span></a>
+      </div>
+      <div class="resources">
+        <a class="text-link" href="https://github.com/YushuoWang29/kinetik-arena#readme" data-key="guide">首次提交指南</a>
+        <a class="text-link" href="https://github.com/YushuoWang29/kinetik-arena/blob/main/PLAYER_API.md" data-key="sdk">球员接口</a>
+        <a class="text-link" data-book href="./rules.html?lang=zh" data-key="rules">规则书</a>
+      </div>
+      <a hidden class="cta primary" data-route="team" data-key="workspace">队伍空间</a>
+    </div>
+    <img class="portrait" src="./pose.webp" alt="" loading="lazy">
+  </section>
+</main>
+<dialog id="film" aria-labelledby="video-title">
+  <div><h2 id="video-title" data-key="replay">示范赛回放</h2><button type="button" id="dismiss" data-key="close">关闭</button></div>
+  <video controls playsinline preload="none" src="./exhibition.mp4"></video>
+</dialog>
+</body>
+</html>
