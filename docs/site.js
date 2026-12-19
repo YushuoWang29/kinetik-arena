@@ -1,10 +1,11 @@
 (() => {
   'use strict';
   const copy = {
+    teams:['Teams','Teams'],registered:['Registered teams','Angemeldete Teams'],
     draw:['Bracket','Turnierbaum'],team:['Starter kits','Vorlagen'],
     workspace:['Team space','Teambereich'],line1:['China–Germany','China–Deutschland'],
     line2:['Robot Soccer Cup','Roboterfußball'],
-    register:['Register team','Team anmelden'],prepare:['Prepare registration','Anmeldung vorbereiten'],
+    register:['Register team','Team anmelden'],
     start:['Starter kits','Vorlagen'],format:['Competition rules','Turnierregeln'],
     game:['On the pitch','Spielform'],
     gameText:['Each team fields one attacker and one defender. Both halves play simultaneously with a ball each. A goal resets only that half.','Jedes Team stellt einen Angreifer und einen Verteidiger. Beide Hälften spielen gleichzeitig mit je einem Ball. Nach einem Tor wird nur diese Hälfte zurückgesetzt.'],
@@ -15,10 +16,6 @@
     full:['Full rulebook','Zum Regelwerk'],pending:['Draw pending','Auslosung steht aus'],
     versions:['Upload code and test','Code hochladen und testen'],
     zip:['Download starter','Vorlage herunterladen'],close:['Close','Schließen'],
-    draft:['Registration is not open yet. Only the file you download holds your details. Import it when registering your team.','Die Anmeldung ist noch nicht geöffnet. Die Angaben werden nur in der heruntergeladenen Datei gespeichert. Bei der Anmeldung kannst du sie importieren.'],
-    name:['Team name','Teamname'],count:['Team size','Teamgröße'],roster:['Team members','Teammitglieder'],
-    badge:['Team logo','Teamlogo'],select:['Upload square logo','Quadratisches Logo hochladen'],
-    save:['Download registration file','Anmeldedaten herunterladen']
   };
   const $=selector=>document.querySelector(selector);
   const all=selector=>[...document.querySelectorAll(selector)];
@@ -55,6 +52,7 @@
       if(url.searchParams.has('lang')){url.searchParams.set('lang',lang);history.replaceState(null,'',url);}
     } catch {}
     render();
+    window.KinetikEntry?.(index,origin);
   }
   function portal(value) {
     if(window.KINETIK_SAME_SITE===true && value===location.origin && /^https?:$/.test(location.protocol))return value;
@@ -161,7 +159,6 @@
   change(/^de/i.test(preferred)?2:/^en/i.test(preferred)?1:0);
   $('.languages').hidden=false;
   if(origin){all('[data-offline]').forEach(el=>el.hidden=true);refresh();}
-  else {window.KinetikEntry(()=>language);$('#prepare').hidden=false;}
   schedule();
   if(!light&&!motion?.matches)load(0).catch(()=>{});
 })();

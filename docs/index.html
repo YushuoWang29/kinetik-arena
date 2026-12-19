@@ -8,13 +8,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
   <title>KINETIK Arena · 中德仿真足球机器人对抗赛</title>
   <link rel="icon" href="./logo.svg">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
   <link rel="stylesheet" href="./tree.css">
-  <link rel="stylesheet" href="./entry.css">
+  <link rel="stylesheet" href="./entry.css?v=6">
+  <script defer src="./directory.js"></script>
+  <script defer src="./entry.js?v=6"></script>
   <script defer src="./config.js"></script>
   <script defer src="./tree.js"></script>
-  <script defer src="./entry.js"></script>
-  <script defer src="./site.js?v=2"></script>
+  <script defer src="./site.js?v=5"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -22,6 +23,7 @@
   <nav>
     <a href="#rules" data-key="format">比赛规则</a>
     <a href="#bracket" data-key="draw">晋级图</a>
+    <a href="#teams" data-key="teams">参赛队伍</a>
     <a href="#players" data-key="team">参赛资料</a>
     <a hidden data-route="team" data-key="workspace">队伍空间</a>
   </nav>
@@ -43,8 +45,7 @@
       <div class="actions">
         <a class="cta primary" data-route="register" hidden data-key="register">参赛报名</a>
         <a class="cta secondary" data-route="team" hidden data-key="workspace">队伍空间</a>
-        <button type="button" class="cta primary" data-offline id="prepare" hidden data-key="prepare">填写报名资料</button>
-        <a class="cta secondary" href="#players" data-offline data-key="start">下载模板</a>
+
       </div>
     </div>
   </section>
@@ -63,6 +64,10 @@
     <div class="section-title"><h2 data-key="draw">晋级图</h2><span id="draw-status" role="status" data-key="pending">待抽签</span></div>
     <div id="path"></div>
   </section>
+  <section id="teams">
+    <div class="section-title"><h2 data-key="registered">已报名队伍</h2><span id="team-count"></span></div>
+    <ul id="team-list"></ul>
+  </section>
   <section id="players">
     <div>
       <h2 data-key="team">参赛资料</h2>
@@ -76,20 +81,44 @@
   </section>
 </main>
 <dialog id="entry" aria-labelledby="entry-title">
-  <form autocomplete="off">
-    <div class="section-title"><h2 id="entry-title" data-key="prepare">填写报名资料</h2><button id="dismiss" type="button" data-key="close">关闭</button></div>
-    <p data-key="draft">报名尚未开放。资料只保存在你下载的文件中，报名开放后可在注册时导入。</p>
-    <div class="pair">
-      <label><span data-key="name">队伍名称</span><input name="team" required minlength="2" maxlength="48"></label>
-      <label><span data-key="count">队伍人数</span><input name="count" required type="number" min="1" max="64" value="1"></label>
+  <div class="section-title"><h2 id="entry-title"></h2><button id="dismiss" type="button">×</button></div>
+  <form autocomplete="off" method="post">
+    <label><span data-field="repo"></span><input name="repo" autofocus required type="url" placeholder="https://github.com/owner/team" spellcheck="false" maxlength="180" inputmode="url"></label>
+    <div id="enroll">
+      <p id="access"><span data-field="access"></span>
+        <a class="text-link" id="new-repo" data-field="newRepo" href="https://github.com/new" target="_blank" rel="noopener noreferrer"></a>
+        <a class="text-link" id="collab" target="_blank" rel="noopener noreferrer" hidden></a>
+      </p>
+      <div class="pair">
+        <label><span data-field="team"></span><input name="team" required minlength="2" maxlength="48"></label>
+        <label><span data-field="count"></span><input name="count" value="2" type="number" min="1" max="64" required></label>
+      </div>
+      <fieldset><legend data-field="roster"></legend><div id="roster"></div></fieldset>
+      <fieldset><legend data-field="badge"></legend><div id="badges"></div></fieldset>
+      <input type="file" name="icon" accept="image/png,image/jpeg,image/webp" hidden>
+      <label><span data-field="invite"></span><input name="invite" autocomplete="off" required spellcheck="false" autocapitalize="off"></label>
+      <p data-field="privacy"></p>
     </div>
-    <fieldset><legend data-key="roster">队员名单</legend><div id="roster"></div></fieldset>
-    <fieldset><legend data-key="badge">队徽</legend><div id="badges"></div>
-      <label class="icon-pick"><span data-key="select">上传正方形队徽</span><input name="icon" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <p>1 ∶ 1 · PNG / JPG / WebP · ≤ 2 MiB · ≤ 2048 px</p>
-    </fieldset>
+    <div id="repo-links" hidden>
+      <p data-field="auto"></p>
+      <a id="upload" class="cta primary" target="_blank" rel="noopener noreferrer"></a>
+      <a id="versions" class="text-link" target="_blank" rel="noopener noreferrer"></a>
+      <a id="results" class="text-link" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+    <details id="lock" hidden>
+      <summary data-field="lockTitle"></summary>
+      <p data-field="lockHelp"></p>
+      <label><span data-field="sha"></span><input name="sha" autocomplete="off" autocapitalize="off" spellcheck="false" required disabled></label>
+      <label><span data-field="lockInvite"></span><input name="lockInvite" autocomplete="off" autocapitalize="off" spellcheck="false" required disabled></label>
+      <label class="consent"><input type="checkbox" name="irreversible" required disabled><span data-field="irreversible"></span></label>
+    </details>
+    <button class="cta primary" id="apply" type="submit"></button>
     <div id="entry-result" role="status"></div>
-    <button type="submit" class="cta primary" data-key="save">下载报名资料</button>
+    <div id="send" hidden>
+      <textarea readonly rows="2" hidden></textarea>
+      <button id="copy" type="button" class="text-link" hidden></button>
+      <a id="confirm" target="_blank" rel="noopener noreferrer" class="cta primary"></a>
+    </div>
   </form>
 </dialog>
 </body>
