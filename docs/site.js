@@ -54,7 +54,6 @@
       const url=new URL(location.href);
       if(url.searchParams.has('lang')){url.searchParams.set('lang',lang);history.replaceState(null,'',url);}
     } catch {}
-    galleryLabels();
     render();
   }
   function portal(value) {
@@ -91,10 +90,10 @@
   }
 
   // Separate camera passes share one projection. Keep both layers aligned at rest.
-  const hero=$('.hero'), stage=$('.gallery'), shots=all('.shot'), markers=all('.marker'), auto=$('#auto');
+  const hero=$('.hero'), stage=$('.gallery'), shots=all('.shot');
   const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const light=navigator.connection?.saveData===true;
-  let active=0, requested=0, playing=!motion?.matches&&!light, visible=true, timer;
+  let active=0, requested=0, visible=true, timer;
   const frames=new Map();
   function image(src,cls) {
     return new Promise((resolve,reject)=>{
@@ -118,20 +117,10 @@
     })().catch(e=>{frames.delete(cacheKey);throw e;}));
     return frames.get(cacheKey);
   }
-  function galleryLabels(){
-    const labels=[['上一张','Previous','Zurück'],['下一张','Next','Weiter'],
-      playing?['暂停轮播','Pause slideshow','Diashow anhalten']:['播放轮播','Play slideshow','Diashow starten'],
-      ['门前对决','Duel at goal','Zweikampf'],['侧身射门','Side kick','Seitlicher Schuss'],['飞身扑救','Diving save','Flugparade']];
-    [$('#previous'),$('#next'),auto,...markers].forEach((button,i)=>{
-      button.setAttribute('aria-label',labels[i][language]);button.title=labels[i][language];
-    });
-    markers.forEach((m,i)=>m.setAttribute('aria-pressed',String(i===active)));
-    auto.classList.toggle('stopped',!playing);
-  }
   function schedule(){
     clearTimeout(timer);
-    const run=playing&&!document.hidden&&visible;
-    stage.classList.toggle('moving',run&&!motion?.matches);
+    const run=!motion?.matches&&!light&&!document.hidden&&visible;
+    stage.classList.toggle('moving',run);
     if(run)timer=setTimeout(()=>show(active+1),7000);
   }
   async function show(n){
@@ -142,13 +131,9 @@
     if(requested!==i)return;
     shots[active].classList.remove('active');
     active=i;shots[active].classList.add('active');
-    galleryLabels();schedule();
+    schedule();
   }
-  markers.forEach((m,i)=>m.onclick=()=>show(i));
-  $('#previous').onclick=()=>show(requested-1);
-  $('#next').onclick=()=>show(requested+1);
-  auto.onclick=()=>{playing=!playing;galleryLabels();schedule();};
-  motion?.addEventListener?.('change',()=>{playing=!motion.matches&&!light;galleryLabels();schedule();});
+  motion?.addEventListener?.('change',schedule);
   hero.addEventListener('pointermove',e=>{
     if(motion?.matches||light||e.pointerType==='touch'||!visible)return;
     const r=hero.getBoundingClientRect();
@@ -174,7 +159,7 @@
   if(labels.includes(query))preferred=query;
   buttons.forEach((button,i)=>button.addEventListener('click',()=>change(i)));
   change(/^de/i.test(preferred)?2:/^en/i.test(preferred)?1:0);
-  $('.languages').hidden=$('.transport').hidden=false;
+  $('.languages').hidden=false;
   if(origin){all('[data-offline]').forEach(el=>el.hidden=true);refresh();}
   else {window.KinetikEntry(()=>language);$('#prepare').hidden=false;}
   schedule();
