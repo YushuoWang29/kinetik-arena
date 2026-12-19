@@ -30,13 +30,15 @@ header, .brand, .tools, .languages, #print, footer {
 header, footer { justify-content: space-between; gap: 16px; padding-block: 22px }
 .brand {
   gap: 12px;
-  font-size: 23px;
-  font-weight: 850;
-  letter-spacing: -.04em;
+  color: var(--gold);
+  font-size: clamp(20px, 1.9vw, 29px);
+  font-weight: 900;
+  letter-spacing: -.05em;
+  font-style: italic;
   white-space: nowrap;
 }
-.brand img { width: 50px; height: auto; display: block }
-.brand em { font-weight: 550; color: var(--gold); font-style: normal }
+.brand img { width: 1.86em; height: auto; aspect-ratio: 1; object-fit: contain; display: block; background: white; border-radius: 18% }
+.brand em { font-weight: 600; color: var(--type) }
 .tools { gap: 24px }
 .languages {
   gap: 2px;

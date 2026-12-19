@@ -83,7 +83,8 @@
   .kt .kt-control{padding-inline:8px;min-height:38px;font-size:13px}
   .kt .kt-pan{flex:1}
 }
-@media(max-width:420px){
-  .kt .kt-pan{flex:1 1 28%}
-  .kt .kt-control:not(.kt-pan){flex:1}
+@media(max-width:520px){
+  .kt .kt-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kt .kt-control{width:100%;padding-inline:3px}
+  .kt .kt-control[data-kt-focus="right"]{margin-right:0}
 }

@@ -16,7 +16,7 @@
     "format-3": ["Single elimination", "K.-o.-System"],
     "format-3-text": ["Each pairing plays one match. Winners advance in the fixed bracket. The semi-final winners contest the final. The winner of the final takes first place and the loser takes second.", "Pro Paarung gibt es ein Spiel. Das siegreiche Team rückt im festen Turnierplan vor. Die Sieger der Halbfinalspiele treffen im Finale aufeinander. Der Finalsieger wird Erster, das unterlegene Team Zweiter."],
     "format-4": ["Third place and other finishes", "Spiel um Platz drei und weitere Platzierungen"],
-    "format-4-text": ["With four or more teams, the two losing semi-finalists play once for third and fourth place. The winner takes third. Other eliminated teams stay in their original slots and finish at the stage reached, such as the last eight or last sixteen. There are no other placement matches. A full 16-team tournament has 16 matches, including the third-place match.", "Ab vier Teams spielen die beiden unterlegenen Halbfinalisten in einer Partie um Platz drei und vier. Wer gewinnt, wird Dritter. Alle anderen ausgeschiedenen Teams bleiben an ihrem Platz im Turnierplan. Es zählt die erreichte Runde, etwa Viertel- oder Achtelfinale. Weitere Platzierungsspiele gibt es nicht. Bei 16 Teams finden einschließlich des Spiels um Platz drei 16 Partien statt."],
+    "format-4-text": ["With four or more teams, the losing semi-finalists play one match for third and fourth place. The winner takes third. Other eliminated teams remain in their bracket slots and share a finish by round, such as the last eight or last sixteen. There are no other placement matches. A 16-team tournament has 16 matches, including the third-place match.", "Ab vier Teams spielen die Verlierer der Halbfinals einmal um Platz drei und vier. Wer gewinnt, wird Dritter. Alle anderen Teams bleiben nach dem Ausscheiden im Turnierplan. Teams derselben Runde, etwa Viertel- oder Achtelfinale, sind gleich platziert. Weitere Platzierungsspiele gibt es nicht. Bei 16 Teams finden einschließlich des Spiels um Platz drei 16 Partien statt."],
     "pitch-1": ["Dimensions", "Abmessungen"],
     "pitch-1-text": ["The pitch measures 9 m by 6 m. Each goal is centred on its goal line, with an opening 2.6 m wide and 1.2 m high. The referee uses a ball radius of 7 cm for line decisions.", "Das Spielfeld ist 9 m lang und 6 m breit. Beide Tore stehen mittig auf der jeweiligen Torlinie. Die lichte Breite beträgt 2,6 m, die lichte Höhe 1,2 m. Für Linienentscheidungen gilt ein Ballradius von 7 cm."],
     "pitch-2": ["Assignment of halves", "Aufteilung der Hälften"],
@@ -24,7 +24,7 @@
     "pitch-3": ["Starting positions", "Startpositionen"],
     "pitch-3-text": ["Robots return to fixed positions. The ball starts 2.7 to 3.3 m from halfway and within 0.5 m of the pitch’s long axis. Its position is generated pseudorandomly by attempt number. Matching attempts have starting points rotated 180° about the pitch centre, even if they start at different times. Tie-break positions are paired by round.", "Die Roboter kehren an feste Startpunkte zurück. Der Ball liegt 2,7 bis 3,3 m von der Mittellinie und höchstens 0,5 m von der Längsachse entfernt. Die Lage wird je Angriffsnummer pseudozufällig bestimmt. Bei gleicher Nummer sind die Punkte um 180° um die Feldmitte versetzt, auch bei zeitversetztem Beginn. In der Entscheidung gilt die Rundennummer."],
     "play-1": ["Regulation time", "Reguläre Spielzeit"],
-    "play-1-text": ["Regulation lasts 300 seconds of simulation time. Each end times its attempts separately from kick-off. The team with more goals at full time wins. A draw triggers the tie-break in Chapter 4.", "Die reguläre Spielzeit beträgt 300 Sekunden Simulationszeit. Für jede Hälfte läuft ab Anstoß eine eigene Angriffsuhr. Wer am Ende mehr Tore erzielt hat, gewinnt. Bei Gleichstand gilt Kapitel 4."],
+    "play-1-text": ["Regulation lasts 5 minutes (300 seconds) of simulation time. Each end has its own attempt clock. The team with more goals at full time wins. A draw triggers the tie-break in Chapter 4.", "Die reguläre Spielzeit beträgt 5 Minuten (300 Sekunden) Simulationszeit. Jede Hälfte hat eine eigene Angriffsuhr. Wer am Ende mehr Tore erzielt hat, gewinnt. Bei Gleichstand gilt Kapitel 4."],
     "play-2": ["End of an attempt", "Ende eines Angriffs"],
     "play-2-text": ["Any of the following events ends the attempt at that end. The time limit currently in force is 60 seconds per attempt. This limit is provisional.", "Jedes der folgenden Ereignisse beendet den Angriff in der betreffenden Hälfte. Derzeit gilt eine vorläufige Grenze von 60 Sekunden pro Angriff."],
     "event0_0": ["Event", "Ereignis"],
@@ -71,8 +71,8 @@
     "officials-2": ["Player program failure", "Ausfall eines Roboterprogramms"],
     "officials-2-text": ["If a player program crashes, returns an invalid command or times out during play, that robot stops accepting commands. The platform attempts to restart it at the next kick-off in that half. The failure itself does not cause a restart of play.", "Bei einem Absturz, einer ungültigen Ausgabe oder einer Zeitüberschreitung erhält der betroffene Roboter keine weiteren Befehle. Beim nächsten Anstoß in seiner Hälfte versucht die Plattform, das Programm neu zu starten. Der Ausfall allein löst keinen Anstoß aus."],
     "officials-3": ["Lost connection and platform failure", "Verbindungsabbruch und Plattformausfall"],
-    "officials-3-text": ["A sustained loss of contact with the referee console triggers a technical pause. The head referee must confirm resumption after reconnecting. If a platform failure prevents resumption, the head referee may replay the match with the clock and scores reset to zero.", "Bei längerem Kontaktverlust zur Spielleitung wird das Spiel technisch unterbrochen. Nach dem Verbindungsaufbau muss die Spielleitung die Fortsetzung bestätigen. Ist diese nach einem Plattformausfall unmöglich, kann sie das Spiel bei 0:0 und Spielzeit null neu starten."],
-    "print": ["Print / Save PDF", "Drucken / PDF"],
+    "officials-3-text": ["In an official match, a gap of more than 15 seconds of real time since the last heartbeat from the referee console triggers a technical pause. The head referee must confirm resumption after reconnecting. If a platform failure prevents resumption, the head referee may restart the match with time and scores reset to zero.", "Vergehen im Turnierspiel seit dem letzten Lebenszeichen der Spielleitung mehr als 15 Sekunden Echtzeit, wird das Spiel technisch unterbrochen. Nach Wiederverbindung muss die Spielleitung die Fortsetzung bestätigen. Verhindert ein Plattformausfall die Fortsetzung, kann sie bei 0:0 und Spielzeit null neu starten."],
+    "print": ["Download PDF", "PDF herunterladen"],
     "title": ["Competition Rules", "Wettbewerbsregeln"],
     "name": ["China–Germany Simulated Robot Football Tournament", "Chinesisch-deutsches Fußballturnier für simulierte Roboter"],
     "defBlue": ["Blue DEF", "Blau ABW"],
@@ -98,6 +98,8 @@
     const index = ["en", "de"].indexOf(key);
     const lang = index < 0 ? "zh" : key;
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      document.getElementById("print").href = "./rulebook-" + lang + ".pdf";
+      try { localStorage.setItem("kinetik-public-language", lang); } catch {}
     nav.setAttribute("aria-label", ["语言", "Language", "Sprache"][index + 1]);
     for (const [el, original] of chinese) {
       el.textContent = index < 0 ? original : translations[el.dataset.i18n][index];
@@ -139,7 +141,6 @@
       markChapter();
     });
   }
-  document.getElementById("print").addEventListener("click", () => window.print());
   document.querySelector(".tools").hidden = false;
   renderLanguage();
   markChapter();

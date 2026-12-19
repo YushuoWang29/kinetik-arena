@@ -20,10 +20,10 @@
         <a lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a>
         <a lang="de" hreflang="de" href="?lang=de" aria-label="Deutsch">DE</a>
       </nav>
-      <button id="print" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM16 11.5h2"/></svg>
-        <span data-i18n="print">打印 / 保存 PDF</span>
-      </button>
+      <a id="print" href="./rulebook-zh.pdf" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13M6 10l6 6 6-6M4 17v4h16v-4"/></svg>
+        <span data-i18n="print">下载 PDF</span>
+      </a>
     </div>
   </header>
   <main class="wrap">
@@ -87,7 +87,7 @@
         </div>
         <div class="article">
           <h3 id="format-4"><b>1.4</b><span data-i18n="format-4">三四名决赛与其余名次</span></h3>
-          <p data-i18n="format-4-text">参赛队达到 4 支时，两场半决赛的负者进行一场三四名决赛，胜者第三，负者第四。其余负者留在原签位，成绩记为八强、十六强等对应阶段，不另设排位赛。16 支队伍全部参赛时，共赛 16 场，含三四名决赛。</p>
+          <p data-i18n="format-4-text">参赛队达到 4 支时，两场半决赛的负者进行一场三四名决赛，胜者第三，负者第四。其余出局队伍留在原签位，按止步轮次并列，记为八强、十六强等，不另设排位赛。16 支队伍全部参赛时，共赛 16 场，含三四名决赛。</p>
         </div>
       </section>
       <section id="pitch" aria-labelledby="pitch-title">
@@ -109,7 +109,7 @@
         <h2 id="play-title"><b>03</b><span data-i18n="play">计时与回合判定</span></h2>
         <div class="article">
           <h3 id="play-1"><b>3.1</b><span data-i18n="play-1">常规时间</span></h3>
-          <p data-i18n="play-1-text">常规时间为 300 秒，按仿真时钟计时。每端从开球到一次进攻结束为一个回合，两端分别计时。常规时间结束时，进球较多的队伍获胜，平分则按第四章加赛。</p>
+          <p data-i18n="play-1-text">常规时间为 5 分钟（300 秒），按仿真时钟计时。每端从开球到一次进攻结束为一个回合，两端分别计时。常规时间结束时，进球较多的队伍获胜，平分则按第四章加赛。</p>
         </div>
         <div class="article">
           <h3 id="play-2"><b>3.2</b><span data-i18n="play-2">回合结束条件</span></h3>
@@ -198,7 +198,7 @@
         </div>
         <div class="article">
           <h3 id="officials-3"><b>7.3</b><span data-i18n="officials-3">主裁断线与平台故障</span></h3>
-          <p data-i18n="officials-3-text">正式比赛中主裁控制台持续断线会触发技术暂停，重连后须由主裁确认恢复。若平台故障导致比赛无法继续，主裁可重开故障场次，比分和时钟归零。</p>
+          <p data-i18n="officials-3-text">正式比赛中，平台收到最后一次主裁心跳后超过 15 秒（现实时间）仍未收到新心跳，即触发技术暂停。重连后须由主裁确认恢复。若平台故障导致比赛无法继续，主裁可重开该场，比分和时钟归零。</p>
         </div>
       </section>
       </article>

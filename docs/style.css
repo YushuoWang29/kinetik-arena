@@ -11,8 +11,8 @@ header.wrap,header nav,.languages,.brand,.actions,.cta,.resources,.section-title
 header.wrap{min-height:90px;gap:clamp(28px,5vw,80px)}
 .brand{color:var(--gold);font-size:clamp(20px,1.9vw,29px);font-weight:900;letter-spacing:-.05em;font-style:italic;white-space:nowrap}
 .brand em{font-weight:600;color:var(--paper);margin-left:.22em}
-.symbol{width:1.86em;height:1.86em;overflow:hidden;border-radius:9px;background:#fff;margin-right:12px;display:grid;place-items:center}
-.symbol img{width:111%;max-width:none;transform:translateX(5%)}
+.symbol{position:relative;width:1.86em;height:1.86em;overflow:hidden;border-radius:9px;background:#fff;margin-right:12px}
+.symbol img{position:absolute;width:109%;max-width:none;left:1%;top:4%}
 header nav{gap:clamp(14px,2.7vw,52px);font-weight:620;font-size:15px}
 header a:hover,.resources a:hover,.text-link:hover,summary:hover{color:var(--gold)}
 .languages{margin-left:auto;gap:2px}

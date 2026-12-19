@@ -244,9 +244,22 @@
     let scale = 1;
     const min = () => Math.min(1, (view.clientWidth || width) / width);
     const position = () => (view.scrollLeft + view.clientWidth / 2) / (width * scale);
+    // Choose complete columns instead of clipping text at both edges. Phones
+    // open on the two central matches; each wing button frames its outer rounds.
+    function framed(wing) {
+      const available = view.clientWidth || width;
+      if (available >= width * 0.78) return Math.min(1, available / width);
+      for (let depth = rounds - 1; depth > 0; depth--) {
+        const visible = (cardW + gap) * depth;
+        const target = wing ? visible - gap + 2 * margin : centreW + 2 * (visible + margin);
+        if (available >= target * 0.78) return Math.min(1.65, available / target);
+      }
+      return Math.min(1.65, available / (centreW + 2 * gap - 4));
+    }
     function resize(fraction = 0.5) {
       const fit = min();
-      scale = layout.zoom === 'fit' ? fit : Math.max(fit, Math.min(1.65, layout.zoom ?? Math.max(fit, 0.84)));
+      const requested = typeof layout.zoom === 'number' ? layout.zoom : framed(layout.zoom === 'wing');
+      scale = layout.zoom === 'fit' ? fit : Math.max(fit, Math.min(1.65, requested));
       board.style.transform = 'scale(' + scale + ')';
       space.style.width = width * scale + 'px';
       space.style.height = height * scale + 'px';
@@ -262,7 +275,10 @@
       resize(focus);
     }
     for (const [name, point] of [['left', 0], ['centre', 0.5], ['right', 1]]) {
-      control(name, t(name), () => { layout.zoom = Math.max(scale, 0.9); resize(point); }).classList.add('kt-pan');
+      control(name, t(name), () => {
+        layout.zoom = min() >= 0.78 ? scale : name === 'centre' ? null : 'wing';
+        resize(point);
+      }).classList.add('kt-pan');
     }
     const minus = control('minus', '−', () => zoom(-0.18));
     control('fit', t('fit'), () => { layout.zoom = 'fit'; resize(); });
