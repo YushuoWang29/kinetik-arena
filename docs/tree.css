@@ -88,3 +88,11 @@
   .kt .kt-control{width:100%;padding-inline:3px}
   .kt .kt-control[data-kt-focus="right"]{margin-right:0}
 }
+.kt .kt-row{gap:6px;padding-inline:8px}
+.kt .kt-row i{width:4px}
+.kt .kt-badge{width:22px;height:22px;flex:none;object-fit:contain;border-radius:5px}
+.kt .kt-lost .kt-badge{opacity:.65}
+.kt .kt-card[data-kt-watch] .kt-state{color:var(--kt-gold);font-weight:700}
+.kt [data-kt-watch=replay] .kt-state:before{content:"";display:inline-block;margin-right:5px;border:5px solid transparent;border-right:none;border-left:8px solid currentColor}
+.kt [data-kt-watch=live].kt-live .kt-state{background:#fab62b;color:#16100a;border-radius:4px;padding:1px 7px}
+.kt [data-kt-watch=live].kt-live{border-color:var(--kt-gold)}

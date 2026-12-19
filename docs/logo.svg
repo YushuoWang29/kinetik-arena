@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 91 829 671" fill="#211715">
+  <title>KINETIK Arena</title>
+  <g stroke="#fab62b" stroke-width="14" stroke-linejoin="round">
+    <path d="M210 106H439L210 580Z"/>
+    <path d="M494 106H849L266 581Z"/>
+    <path d="M503 491H741V470H849V691L743 623V572L512 519Z"/>
+    <path d="M210 605L352 746H210Z"/>
+    <path d="M403 591Q433 596 464 592L482 746H376Z"/>
+    <path d="M472 591L491 589L533 643L506 585L534 576L691 746H631L560 665L582 746H531Z"/>
+    <path d="M544 572L584 549L651 598L626 602L642 618L673 614L721 650L684 654L706 675L748 670L849 746H722Z"/>
+  </g>
+  <g fill="#fab62b">
+    <circle cx="442" cy="531" r="39"/>
+    <path d="M504 473C686 339 882 190 787 200C886 132 941 222 504 473Z"/>
+    <path d="M145 565C54 596 37 639 68 678C107 719 275 680 379 553C211 675 40 687 145 565Z"/>
+  </g>
+</svg>

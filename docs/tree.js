@@ -18,7 +18,9 @@
     pending: ['待定', 'TBD', 'Offen'],
     bye: ['轮空', 'Bye', 'Freilos'],
     scheduled: ['待开赛', 'Scheduled', 'Angesetzt'],
-    running: ['进行中', 'Live', 'Läuft'],
+    running: ['直播', 'Live', 'Live'],
+    replay: ['回放', 'Replay', 'Wiederholung'],
+    held: ['直播暂停', 'Live paused', 'Live pausiert'],
     paused: ['暂停', 'Paused', 'Pausiert'],
     queued: ['准备中', 'Starting', 'Startet'],
     failed: ['中断', 'Interrupted', 'Unterbrochen'],
@@ -51,8 +53,18 @@
     const first = games.filter(m => +m.round === 1);
     return [1, 2, 4, 8, 16, 32].includes(first.length) ? first.length * 2 : 16;
   }
-  function render(root, {matches = [], lang = 'zh', size = 16, champion = null, onMatch} = {}) {
+  function render(root, {matches = [], lang = 'zh', size = 16, champion = null, teams = [], assetOrigin = location.origin, onMatch} = {}) {
     const games = matches.filter(m => m.kind === 'official');
+    const logos = new Map();
+    for (const entry of teams || []) {
+      const url = entry.icon_url;
+      if (typeof url !== 'string') continue;
+      if (/^\/badge-[1-6]\.svg$/.test(url)) logos.set(String(entry.id), '.'+url);
+      else if (/^\/api\/public\/icons\/[a-zA-Z0-9_-]+\/[a-f0-9]{64}\.webp$/.test(url)
+               && (assetOrigin === location.origin || /^https:\/\/[\w.-]+(:\d+)?$/.test(assetOrigin))) {
+        logos.set(String(entry.id), assetOrigin+url);
+      }
+    }
     const count = extent(size, games);
     const rounds = Math.log2(count);
     const language = /^de/i.test(lang) ? 2 : /^en/i.test(lang) ? 1 : 0;
@@ -133,7 +145,9 @@
       const p = {x, y, w};
       positions.set(address, p);
       const live = m?.status === 'running';
-      const clickable = Boolean(m && typeof onMatch === 'function');
+      const stream = live || m?.status === 'paused';
+      const replay = m?.status === 'finished' && !!m.can_replay;
+      const clickable = !bye(m) && (stream || replay) && typeof onMatch === 'function';
       const card = element(clickable ? 'button' : 'div', 'kt-card');
       card.dataset.ktSlot = address;
       card.dataset.ktRole = bronze ? 'third' : round === rounds ? 'final' : 'match';
@@ -147,10 +161,13 @@
       if (!m) card.classList.add('kt-waiting');
       const label = element('span', 'kt-cap');
       label.append(element('span', '', round === rounds ? caption : String(slot).padStart(2, '0')));
-      const status = won(m) ? (round === rounds ? 'finished' : 'through')
+      const status = clickable && replay ? 'replay'
+        : clickable && !live ? 'held'
+        : won(m) ? (round === rounds ? 'finished' : 'through')
         : m?.status === 'waiting' ? 'queued'
         : ['scheduled','running','paused','queued','failed'].includes(m?.status) ? m.status : 'pending';
       label.append(element('span', 'kt-state', t(status)));
+      if (clickable) card.dataset.ktWatch = replay ? 'replay' : 'live';
       card.append(label);
       const names = [];
       const scores = m && !bye(m) && (won(m) || live || m.status === 'paused' || m.elapsed > 0);
@@ -170,7 +187,16 @@
         else row.classList.add('kt-blank');
         if (won(m) && who) row.classList.add(won(m) === colour ? 'kt-won' : 'kt-lost');
         const score = scores && Number.isInteger(m.scores?.[colour]) ? String(m.scores[colour]) : '';
-        row.append(element('i', who ? 'kt-' + colour : ''), element('span', 'kt-name', text));
+        row.append(element('i', who ? 'kt-' + colour : ''));
+        const logo = logos.get(who?.id);
+        if (logo) {
+          const img = element('img', 'kt-badge');
+          img.alt = ''; img.referrerPolicy = 'no-referrer';
+          img.addEventListener('error', () => img.remove(), {once: true});
+          img.src = logo;
+          row.append(img);
+        }
+        row.append(element('span', 'kt-name', text));
         if (score) row.append(element('b', 'kt-score', score));
         row.title = text;
         names.push((who || walkover ? text : t('pending')) + (score ? ' ' + score : ''));

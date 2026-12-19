@@ -37,7 +37,7 @@ header, footer { justify-content: space-between; gap: 16px; padding-block: 22px 
   font-style: italic;
   white-space: nowrap;
 }
-.brand img { width: 1.86em; height: auto; aspect-ratio: 1; object-fit: contain; display: block; background: white; border-radius: 18% }
+.brand img { width: 1.86em; height: auto; aspect-ratio: 1; object-fit: contain; display: block; background: transparent }
 .brand em { font-weight: 600; color: var(--type) }
 .tools { gap: 24px }
 .languages {
