@@ -79,7 +79,7 @@
         </div>
         <div class="article">
           <h3 id="format-2"><b>1.2</b><span data-i18n="format-2">抽签与轮空</span></h3>
-          <p data-i18n="format-2-text">所有队伍锁定参赛版本后抽签。首轮尽量安排中国队伍与德国队伍交手，其余队伍随机配对。队数不足以填满签表时，首轮轮空的队伍直接晋级。</p>
+          <p data-i18n="format-2-text">主裁确认正式参赛名单后，仅对名单内的队伍抽签。待审及已退赛队伍不入签。首轮优先安排中德队伍交手，余下队伍随机配对。首轮轮空者直接晋级。抽签后签表固定。</p>
         </div>
         <div class="article">
           <h3 id="format-3"><b>1.3</b><span data-i18n="format-3">单败淘汰</span></h3>
@@ -155,27 +155,27 @@
       <section id="entries" aria-labelledby="entries-title">
         <h2 id="entries-title"><b>05</b><span data-i18n="entries">报名与版本管理</span></h2>
         <div class="article">
-          <h3 id="entries-1"><b>5.1</b><span data-i18n="entries-1">组队与提交</span></h3>
-          <p data-i18n="entries-1-text">队长凭赛事邀请码建队，成员凭队内邀请码加入。每次提交生成一个新版本，须包含进攻和防守两个独立程序。两者均通过构建和试跑后，该版本方可用于比赛。</p>
+          <h3 id="entries-1"><b>5.1</b><span data-i18n="entries-1">参赛登记</span></h3>
+          <p data-i18n="entries-1-text">队长凭建队邀请码按官网所示方式报名。网页直报时，队员凭队内码加入。采用 GitHub 时，每队绑定一个独立私有仓库，锁版须用队长的报名账号。公开名单仅列队名、队徽、人数及代表方。</p>
         </div>
         <div class="article">
           <h3 id="entries-2"><b>5.2</b><span data-i18n="entries-2">提交要求</span></h3>
-          <p data-i18n="entries-2-text">当前支持 Python 3.10 和 C++17。ZIP 包压缩后不超过 64 MiB，解压后不超过 256 MiB，最多 2,048 项。构建与运行期间均无外网访问，额外依赖须随包提交。</p>
+          <p data-i18n="entries-2-text">每版以 Python 3.10 或 C++17 编写独立的进攻和防守程序。工程 ZIP 压缩后不超过 64 MiB，解压后不超过 256 MiB，最多 2,048 项。GitHub 仓库归档另受 64 MiB 限制。额外依赖须随包提交。</p>
         </div>
         <div class="article">
           <h3 id="entries-3"><b>5.3</b><span data-i18n="entries-3">练习赛</span></h3>
-          <p data-i18n="entries-3-text">队伍可选择已通过检查的版本，与官方基准队进行私有练习。每队同时最多有一场预约、排队中或进行中的练习。练习结果不计入淘汰赛。</p>
+          <p data-i18n="entries-3-text">攻防程序均通过构建和启动检查后，方可与官方基线队进行私有练习。每队同时最多有一场已预约、排队中或进行中的练习。练习成绩不计入淘汰赛。</p>
         </div>
         <div class="article">
-          <h3 id="entries-4"><b>5.4</b><span data-i18n="entries-4">正式版本</span></h3>
-          <p data-i18n="entries-4-text">抽签前由队长锁定一个已通过检查的版本。锁定后不可更换，全部正式场次均使用该版本。</p>
+          <h3 id="entries-4"><b>5.4</b><span data-i18n="entries-4">锁版与名单确认</span></h3>
+          <p data-i18n="entries-4-text">队长须在抽签前锁定一个与基线队打完一场完整比赛的版本。该场须完成 300 秒常规时间及必要的加赛，胜负不限。锁定后全赛程不得换版。主裁核验后确认参赛并冻结队伍资料及名单。退赛须在抽签前由主裁登记。</p>
         </div>
       </section>
       <section id="robots" aria-labelledby="robots-title">
         <h2 id="robots-title"><b>06</b><span data-i18n="robots">机器人与程序权限</span></h2>
         <div class="article">
           <h3 id="robots-1"><b>6.1</b><span data-i18n="robots-1">统一环境</span></h3>
-          <p data-i18n="robots-1-text">比赛采用统一的机器人模型、传感器、电机限位、场地和物理参数，参赛队不得修改。允许通过官方接口实现各类物理动作，包括身体接触。机器人全程自主运行，禁止人工遥控。</p>
+          <p data-i18n="robots-1-text">机器人模型、传感器、电机限位、场地和物理参数统一，禁止修改。允许通过官方接口实现物理可行的动作，包括带球、用手触球和身体接触。禁止利用仿真漏洞或人工遥控。</p>
         </div>
         <div class="article">
           <h3 id="robots-2"><b>6.2</b><span data-i18n="robots-2">可用观测</span></h3>
@@ -185,20 +185,28 @@
           <h3 id="robots-3"><b>6.3</b><span data-i18n="robots-3">动作控制</span></h3>
           <p data-i18n="robots-3-text">可调用行走、转头、踢球和起身动作，也可直接指定 20 个关节的目标角度。直接关节指令须单独发送。踢球与起身不能在同一条指令中请求。</p>
         </div>
+        <div class="article">
+          <h3 id="robots-4"><b>6.4</b><span data-i18n="robots-4">运行资源</span></h3>
+          <p data-i18n="robots-4-text">构建和球员程序均离线运行。单个构建环境及每个球员环境各限 1 个 CPU 核心的计算额度、2 GiB 内存。参赛程序须能在无 GPU 条件下运行。</p>
+        </div>
       </section>
       <section id="officials" aria-labelledby="officials-title">
         <h2 id="officials-title"><b>07</b><span data-i18n="officials">裁判与故障处理</span></h2>
         <div class="article">
           <h3 id="officials-1"><b>7.1</b><span data-i18n="officials-1">比赛控制</span></h3>
-          <p data-i18n="officials-1-text">自动裁判按仿真状态计时、判定回合并记录比分。主裁启动、暂停和恢复正式比赛。暂停生效后，场上物理状态和比赛时钟一同冻结。</p>
+          <p data-i18n="officials-1-text">自动裁判按仿真状态计时、判定回合并记分。每场仅一台主控台负责开赛、暂停和恢复。技术暂停期间，场上物理状态和比赛钟一同冻结。</p>
         </div>
         <div class="article">
           <h3 id="officials-2"><b>7.2</b><span data-i18n="officials-2">球员程序故障</span></h3>
           <p data-i18n="officials-2-text">比赛中球员程序崩溃、输出无效或运行请求超时，该机器人停止接收控制指令。平台在本端下次开球时尝试重启该程序，故障本身不触发重新开球。</p>
         </div>
         <div class="article">
-          <h3 id="officials-3"><b>7.3</b><span data-i18n="officials-3">主裁断线与平台故障</span></h3>
-          <p data-i18n="officials-3-text">正式比赛中，平台收到最后一次主裁心跳后超过 15 秒（现实时间）仍未收到新心跳，即触发技术暂停。重连后须由主裁确认恢复。若平台故障导致比赛无法继续，主裁可重开该场，比分和时钟归零。</p>
+          <h3 id="officials-3"><b>7.3</b><span data-i18n="officials-3">断线、接管与重赛</span></h3>
+          <p data-i18n="officials-3-text">连续 15 秒现实时间未收到主控信号时，比赛自动暂停。观众掉线不影响比赛。备用裁判台须主动确认接管，接管即暂停。重连或接管后须由主裁确认续赛。平台故障致比赛中止时，主裁可安排重赛，比分和时钟归零。</p>
+        </div>
+        <div class="article">
+          <h3 id="officials-4"><b>7.4</b><span data-i18n="officials-4">弃权</span></h3>
+          <p data-i18n="officials-4-text">已配对且尚未开赛或因故障中止的场次，主裁可登记弃权方及原因。经再次确认，对方获胜，判决记入裁判记录，不计虚拟进球。</p>
         </div>
       </section>
       </article>

@@ -249,8 +249,20 @@ footer [aria-hidden] { color: var(--gold) }
 @page {
   size: A4 portrait;
   margin: 14mm 15mm 15mm;
-  @bottom-left { content: "KINETIK Arena"; font: 9pt Arial, sans-serif; color: #555 }
-  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Arial, sans-serif; color: #555 }
+  @bottom-left {
+    content: "KINETIK Arena";
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+    color: #444;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 9pt;
+    text-align: right;
+    color: #333;
+  }
 }
 @media print {
   :root {
@@ -284,7 +296,7 @@ footer [aria-hidden] { color: var(--gold) }
   .contents a, .contents a[aria-current] { font-size: 9.5pt; padding: .4mm 0; border: none; color: black; font-weight: 500; grid-template-columns: 7mm 1fr }
   article { max-width: none }
   section + section { margin-top: 6mm; padding-top: 5mm }
-  #play, #entries { break-before: page; border-top: 0; margin-top: 0; padding-top: 0 }
+  #play, #entries, #officials { break-before: page; border-top: 0; margin-top: 0; padding-top: 0 }
   article h2 { font-size: 16pt; margin-bottom: 3mm; break-after: avoid }
   h3 { font-size: 11pt; margin-bottom: .6mm; break-after: avoid }
   .article + .article { margin-top: 3.2mm }
@@ -305,4 +317,12 @@ footer [aria-hidden] { color: var(--gold) }
     table { font-size: 9.4pt; line-height: 1.35 }
     th, td { padding-block: 1.1mm }
   }
+  :is(#entries, #robots) p { line-height: 1.5 }
+  html:lang(zh) :is(#entries, #robots) p { line-height: 1.65 }
+  :is(#entries, #robots) h3 { margin-bottom: .8mm }
+  :is(#entries, #robots) .article + .article { margin-top: 3.5mm }
+  #officials h2 { margin-bottom: 6mm }
+  #officials h3 { font-size: 11.5pt; margin-bottom: 1.5mm }
+  #officials .article + .article { margin-top: 7mm }
+  #officials p { line-height: 1.7; font-size: 10.5pt }
 }

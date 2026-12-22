@@ -25,6 +25,7 @@
     queued: ['准备中', 'Starting', 'Startet'],
     failed: ['中断', 'Interrupted', 'Unterbrochen'],
     finished: ['已结束', 'Finished', 'Beendet'],
+    forfeit: ['弃权判定', 'Forfeit', 'Aufgabe'],
     through: ['已晋级', 'Advanced', 'Weiter']
   };
   const instances = new WeakMap();
@@ -146,7 +147,8 @@
       positions.set(address, p);
       const live = m?.status === 'running';
       const stream = live || m?.status === 'paused';
-      const replay = m?.status === 'finished' && !!m.can_replay;
+      const forfeit = m?.status === 'finished' && m.reason === 'forfeit';
+      const replay = !forfeit && m?.status === 'finished' && !!m.can_replay;
       const clickable = !bye(m) && (stream || replay) && typeof onMatch === 'function';
       const card = element(clickable ? 'button' : 'div', 'kt-card');
       card.dataset.ktSlot = address;
@@ -161,7 +163,8 @@
       if (!m) card.classList.add('kt-waiting');
       const label = element('span', 'kt-cap');
       label.append(element('span', '', round === rounds ? caption : String(slot).padStart(2, '0')));
-      const status = clickable && replay ? 'replay'
+      const status = forfeit ? 'forfeit'
+        : clickable && replay ? 'replay'
         : clickable && !live ? 'held'
         : won(m) ? (round === rounds ? 'finished' : 'through')
         : m?.status === 'waiting' ? 'queued'
@@ -170,7 +173,7 @@
       if (clickable) card.dataset.ktWatch = replay ? 'replay' : 'live';
       card.append(label);
       const names = [];
-      const scores = m && !bye(m) && (won(m) || live || m.status === 'paused' || m.elapsed > 0);
+      const scores = m && !forfeit && !bye(m) && (won(m) || live || m.status === 'paused' || m.elapsed > 0);
       for (const [index, colour] of sides.entries()) {
         const location = address + '-' + colour;
         // The API creates a match only once both teams have qualified. Show each

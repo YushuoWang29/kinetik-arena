@@ -33,6 +33,13 @@
   }
   function render(){
     status();
+    if(origin){
+      const drawn=bracket.matches.length>0;
+      $('.cta[data-route=register]').hidden=drawn;
+      const workspace=$('.cta[data-route=team]');
+      workspace.classList.toggle('primary',drawn);
+      workspace.classList.toggle('secondary',!drawn);
+    }
     window.KinetikTree.render(root,{lang:labels[language],matches:bracket.matches,teams:bracket.teams||[],
       size:bracket.size||16,champion:bracket.champion,assetOrigin:origin,
       onMatch:origin?m=>location.assign(route((m.status==='finished'?'replay/':'match/')+encodeURIComponent(m.id))):null});
