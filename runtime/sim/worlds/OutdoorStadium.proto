@@ -1,0 +1,214 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+# Open-air grandstand for the compact pitch in the NUE world.
+# Only visual meshes. No collision, dynamics, lighting or external resources.
+
+PROTO OutdoorStadium [
+  field SFBool detailed TRUE
+]
+{
+  %<
+    const detailed = fields.detailed.value;
+    // One static draw mesh per finish, shared across the four stands.
+    const palette = {
+      track:  ['0.13 0.31 0.35'],
+      ink:    ['0.045 0.115 0.19'],
+      marine: ['0.045 0.24 0.37'],
+      sea:    ['0.02 0.42 0.56'],
+      azure:  ['0.04 0.59 0.71'],
+      mint:   ['0.28 0.77 0.79'],
+      sun:    ['0.98 0.61 0.18'],
+      cement: ['0.53 0.63 0.70'],
+      steel:  ['0.28 0.39 0.47'],
+      porcelain: ['0.89 0.94 0.96'],
+      glass:  ['0.085 0.27 0.38','0.05 0.15 0.21'],
+      lamp:   ['0.95 0.96 0.95','0.95 0.98 1'],
+      sky:    ['0 0 0','0.20 0.54 0.95'],
+      cloud:  ['0 0 0','0.85 0.92 1']
+    };
+    const meshes = {};
+    function face(key, ...v) {
+      const m = meshes[key] || (meshes[key] = {points:[], faces:[]});
+      const n = m.points.length;
+      for (const a of v)
+        m.points.push(a.map(c => Math.round(c * 10000) / 10000).join(' '));
+      m.faces.push(v.map((_, i) => n + i).join(' ') + ' -1');
+    }
+
+    // The offset is measured from a rounded rectangle beyond the turf's
+    // outer corners. Traverse the rim in +X, +Z, -X, -Z order.
+    const x = 4.8, z = 3.3, radius = 1.19;
+    const spans = [];
+    for (let side = 0; side < 4; ++side) {
+      const a = side * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+      const length = side % 2 === 0 ? x : z, depth = side % 2 === 0 ? z : x;
+      const blocks = side % 2 === 0 ? 6 : 4;
+      const v = (u,r,h) => [u*c + (depth+r)*s,h,u*s - (depth+r)*c];
+      for (let i=0; i<blocks; ++i) {
+        const p = u => (2*(u+i)/blocks - 1)*length;
+        spans.push({side, i, curve:false, at:(u,r,h) => v(p(u), r+radius, h)});
+      }
+      const cx = length*c + depth*s, cz = length*s - depth*c;
+      const segments = detailed ? 4 : 2;
+      for (let i=0; i<segments; ++i) {
+        spans.push({side, i, curve:true, at:(u,r,h) => {
+          const t = a + (i+u)*Math.PI/(2*segments);
+          return [cx+(radius+r)*Math.sin(t),h,cz-(radius+r)*Math.cos(t)];
+        }});
+      }
+    }
+    // Recessed apron below grass level. It cannot cover a pitch marking.
+    face('track', [-11,-0.012,11],[11,-0.012,11],[11,-0.012,-11],[-11,-0.012,-11]);
+    for (const section of spans) {
+      const {at,side,i,curve} = section;
+      const ribbon = (k,r,h,r2,h2,u=0,w=1) =>
+        face(k,at(u,r,h),at(w,r,h),at(w,r2,h2),at(u,r2,h2));
+      const front = (k,r,h,h2,u=0,w=1) => ribbon(k,r,h,r,h2,u,w);
+      const deck = (k,r,r2,h,u=0,w=1) => ribbon(k,r,h,r2,h,u,w);
+      // Low perimeter ribbon with inset geometric panels. Cool tones separate
+      // the background from grass, shirts and the black-and-white ball.
+      deck('marine',-.18,0,-.006);
+      deck('mint',-.21,-.18,-.006);
+      front('ink',0,-.02,.24);
+      front('marine',-.004,.036,.206,.008,.992);
+      deck('steel',0,.36,.24);
+      deck('porcelain',0,.045,.242);
+      if (!curve) {
+        for (let k=0; k<3; ++k) {
+          const u = .11+.055*k;
+          face(['mint','azure','sea'][k],at(u,-.009,.075),at(u+.036,-.009,.075),
+               at(u+.086,-.009,.164),at(u+.05,-.009,.164));
+        }
+        front('sea',-.009,.094,.11,.34,.93);
+        front('azure',-.009,.132,.148,.34,.68);
+      }
+      // Two rake angles and a glazed concourse split the seating bowl.
+      const lower = detailed ? 6 : 4;
+      const upper = detailed ? 4 : 2;
+      for (let row=0; row<lower+upper; ++row) {
+        const high = row>=lower;
+        const n = high ? row-lower : row;
+        const dr = high ? .245 : .232;
+        const dh = high ? .154 : .13;
+        const r = (high ? 2.10 : .36) + dr*n;
+        const h = (high ? .65 + lower*.13 : .24) + dh*n;
+        const top = h + dh;
+        const tone = ['marine','sea','sea','azure','sea','marine'][row%6];
+        front(detailed ? 'ink' : tone,r,h,top);
+        deck(detailed ? 'steel' : tone,r,r+dr,top);
+        if (!curve) {
+          // Light stair treads between seating blocks.
+          front('cement',r-.003,h,top,0,.105);
+          deck('porcelain',r,r+dr,top+.003,0,.105);
+        }
+        if (detailed) {
+          const count = curve ? Math.round((radius+r)*.3927/.21) : 7;
+          const first = curve ? 0 : .114;
+          const step = (1-first)/count;
+          for (let j=0; j<count; ++j) {
+            const l = first+(j+.045)*step, b = first+(j+.955)*step;
+            const code = (j*19 + i*31 + row*13 + side*11) % 23;
+            const color = code === 0 ? 'sun' : code < 3 ? 'mint' :
+              (code < 8 ? 'marine' : code < 12 ? 'azure' : tone);
+            ribbon(color,r+.021,top+.036,r+.152,top+.027,l,b);
+            ribbon(color,r+.152,top+.027,r+.19,top+.148,l,b);
+          }
+        }
+      }
+      const lo = .24 + lower*.13;
+      const back = .36 + lower*.232;
+      deck('steel',back,2.10,lo);
+      front('ink',1.89,lo,lo+.41);
+      front('glass',1.88,lo+.064,lo+.335,.018,.982);
+      if (!curve) {
+        for (let k=1; k<5; ++k)
+          front('cement',1.874,lo+.06,lo+.34,k/5-.005,k/5+.005);
+      }
+      front('porcelain',1.78,lo+.34,lo+.42);
+      deck('porcelain',1.78,2.10,lo+.42);
+      const roof = lo + .41 + upper*.154;
+      const end = 2.10 + upper*.245;
+      front('ink',end,roof,roof+.185);
+      deck('cement',end,end+.06,roof+.185);
+      // Leave the camera side low and entirely open. Opposing canopies
+      // project out over spectators, never over the competition field.
+      if (!curve && side !== 2) {
+        const h = roof+.69;
+        front('steel',end-.02,roof+.18,h,0,.034);
+        ribbon('cement',end+.17,h,1.49,h+.19);
+        ribbon('porcelain',1.49,h+.25,end+.17,h+.06);
+        front('porcelain',1.49,h+.19,h+.25);
+        front('sea',1.485,h+.2,h+.218);
+        if (detailed) {
+          front('ink',1.71,h+.077,h+.157);
+          front('lamp',1.705,h+.095,h+.139,.03,.97);
+          // Diagonal steel stays below the canopy.
+          front('steel',end-.028,roof+.255,h,.973,.998);
+          face('steel',at(.008,end-.03,roof+.275),at(.045,end-.03,roof+.275),
+               at(.53,end-.03,h),at(.493,end-.03,h));
+        }
+      }
+      // Four floodlight masts at the open corners, with individual fixtures.
+      if (detailed && curve && i===1) {
+        const h=roof+1.68;
+        front('steel',end+.025,roof,h,.895,.985);
+        const board=(u,y,shift) => {
+          const a=at(.35,end-shift,y), b=at(1.65,end-shift,y);
+          return a.map((v,i)=>v+u*(b[i]-v));
+        };
+        face('ink',board(0,h-.35,0),board(1,h-.35,0),board(1,h+.08,0),board(0,h+.08,0));
+        for(let j=0; j<9; ++j)
+          for(let k=0; k<2; ++k) {
+            const a=.023+j*.108,b=a+.09,y=h-.30+k*.175;
+            face('lamp',board(a,y,.022),board(b,y,.022),board(b,y+.135,.022),board(a,y+.135,.022));
+          }
+      }
+    }
+    // An emissive backdrop keeps the original scene's image-based lighting
+    // intact, including when a fallen robot's camera points overhead.
+    const skyPoint = (t,h,r=29) => [r*Math.sin(t),h,-r*Math.cos(t)];
+    for (let j=0; j<32; ++j) {
+      const a = j*Math.PI/16, b = (j+1)*Math.PI/16;
+      face('sky',skyPoint(a,-3),skyPoint(b,-3),skyPoint(b,28),skyPoint(a,28));
+      face('sky',skyPoint(a,28),skyPoint(b,28),[0,30,0]);
+    }
+    if (detailed) {
+      for (let j=0; j<16; ++j) {
+        const a = j*Math.PI/8+.14*Math.cos(17*j);
+        const h = 9.5+2.7*Math.sin(7*j);
+        const width = .12 + .08*Math.cos(9*j);
+        for (let k=0; k<16; ++k) {
+          const t = u => a+u*width/8;
+          const y = u => h+.055*u+Math.sin(Math.PI*u/16)*(.68+.23*Math.cos(u*.87+j));
+          face('cloud',skyPoint(t(k),h+.055*k-.06,27),skyPoint(t(k+1),h+.055*(k+1)-.06,27),
+               skyPoint(t(k+1),y(k+1),27),skyPoint(t(k),y(k),27));
+        }
+      }
+    }
+  >%
+  Group {
+    children [
+      %< for (const key of Object.keys(meshes)) { >%
+        Shape {
+          castShadows FALSE
+          isPickable FALSE
+          appearance PBRAppearance {
+            baseColor %<= palette[key][0] >%
+            metalness 0
+            roughness 0.88
+            %< if (palette[key][1]) { >%
+              emissiveColor %<= palette[key][1] >%
+              IBLStrength 0
+            %< } >%
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [ %<= meshes[key].points.join(', ') >% ]
+            }
+            coordIndex [ %<= meshes[key].faces.join(', ') >% ]
+          }
+        }
+      %< } >%
+    ]
+  }
+}

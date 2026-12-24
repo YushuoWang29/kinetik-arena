@@ -2,20 +2,21 @@
   'use strict';
   const copy = {
     teams:['Teams','Teams'],registered:['Registered teams','Angemeldete Teams'],
-    draw:['Bracket','Turnierbaum'],team:['Starter kits','Vorlagen'],
+    draw:['Fixtures & standings','Spielplan & Tabellen'],team:['Player resources','Teamressourcen'],
     workspace:['Team space','Teambereich'],line1:['China–Germany','China–Deutschland'],
     line2:['Robot Soccer Cup','Roboterfußball'],
     register:['Register team','Team anmelden'],
-    start:['Starter kits','Vorlagen'],format:['Competition rules','Turnierregeln'],
+    start:['Play locally','Lokal spielen'],format:['Competition rules','Turnierregeln'],
     game:['On the pitch','Spielform'],
-    gameText:['Each team fields one attacker and one defender. Both halves play simultaneously with a ball each. A goal resets only that half.','Jedes Team stellt einen Angreifer und einen Verteidiger. Beide Hälften spielen gleichzeitig mit je einem Ball. Nach einem Tor wird nur diese Hälfte zurückgesetzt.'],
-    score:['Scoring','Wertung'],
-    scoreText:['The most goals in five minutes of simulated time wins. In a tie, each team gets one attack. A goal takes priority, then time to score, then the closest distance to the goal mouth.','Wer nach fünf Minuten Simulationszeit mehr Tore hat, gewinnt. Bei Gleichstand erhält jedes Team einen Angriff. Zuerst zählt der Torerfolg, dann die Zeit bis zum Tor, zuletzt der geringste Abstand zur Toröffnung.'],
-    advance:['Advancement','Platzierung'],
-    advanceText:['Single elimination. The semifinal winners play for the title. The two losing semifinalists play for third place. All other teams share the ranking for the round they reached.','K.-o.-System. Die Sieger der Halbfinals spielen um den Titel, die Verlierer um Platz drei. Alle übrigen Teams werden nach der erreichten Runde gewertet.'],
-    full:['Full rulebook','Zum Regelwerk'],pending:['Draw pending','Auslosung steht aus'],
-    versions:['Upload code and test','Code hochladen und testen'],
-    zip:['Download starter','Vorlage herunterladen'],close:['Close','Schließen'],
+    gameText:['Two forwards and one goalkeeper per team share a single ball. Play starts at the centre spot. Most goals after five simulated minutes wins.','Je zwei Feldspieler und ein Torwart spielen mit einem Ball. Anstoß ist am Mittelpunkt. Wer nach fünf Simulationsminuten mehr Tore hat, gewinnt.'],
+    score:['Restarts','Neuanstoß'],
+    scoreText:['The ball rebounds off the boards. Reset after a goal or after 120 seconds. If the ball is in a penalty area at the deadline, play continues until a goal or the ball leaves that area.','Der Ball prallt an der Bande ab. Neuanstoß nach einem Tor oder nach 120 Sekunden. Liegt der Ball bei Ablauf im Strafraum, läuft das Spiel bis zum Tor oder bis der Ball diesen Strafraum verlässt.'],
+    advance:['Qualification','Qualifikation'],
+    advanceText:['Four groups of three play a single round robin. The top two in each group advance to the quarter-finals. The losing semi-finalists play for third place.','Vier Dreiergruppen spielen jeder gegen jeden. Die ersten beiden jeder Gruppe erreichen das Viertelfinale. Die Halbfinalverlierer spielen um Platz drei.'],
+    full:['Full rulebook','Regelwerk'],zip:['Download starter','Vorlage laden'],
+    all:['Download full kit','Komplettpaket laden'],levels:['Get all three levels','Alle drei Stufen laden'],
+    setup:['Ubuntu 22.04 · ROS 2 Humble · Webots R2025a','Ubuntu 22.04 · ROS 2 Humble · Webots R2025a'],
+    guide:['Setup & first match','Installation & erstes Spiel']
   };
   const $=selector=>document.querySelector(selector);
   const all=selector=>[...document.querySelectorAll(selector)];
@@ -24,25 +25,12 @@
   const labels=['zh','en','de'];
   const root=$('#path');
   const origin=portal(window.KINETIK_PORTAL);
-  let language=0, bracket={matches:[],teams:[],size:16}, pending=!!origin, offline=false, signature='';
+  let language=0;
   const route=target=>origin+'/?lang='+labels[language]+'#'+target;
-  function status(){
-    $('#draw-status').textContent=offline?['签表连接中断，正在重试','Reconnecting to the bracket','Verbindung wird wiederhergestellt'][language]
-      :pending?['更新中','Updating','Wird aktualisiert'][language]
-      :bracket.matches.length?'':['待抽签',...copy.pending][language];
-  }
   function render(){
-    status();
-    if(origin){
-      const drawn=bracket.matches.length>0;
-      $('.cta[data-route=register]').hidden=drawn;
-      const workspace=$('.cta[data-route=team]');
-      workspace.classList.toggle('primary',drawn);
-      workspace.classList.toggle('secondary',!drawn);
-    }
-    window.KinetikTree.render(root,{lang:labels[language],matches:bracket.matches,teams:bracket.teams||[],
-      size:bracket.size||16,champion:bracket.champion,assetOrigin:origin,
-      onMatch:origin?m=>location.assign(route((m.status==='finished'?'replay/':'match/')+encodeURIComponent(m.id))):null});
+    window.Fixtures.render(root,labels[language]);
+    $('[data-pdf]').href='./rulebook-'+labels[language]+'.pdf';
+    $('[data-guide]').href='https://github.com/YushuoWang29/kinetik-arena'+['#readme','/blob/main/EN.md','/blob/main/DE.md'][language];
   }
   function change(index) {
     language=index;
@@ -73,27 +61,6 @@
       return url.origin;
     } catch {}
   }
-  let polling=false, pollTimer;
-  async function refresh(){
-    clearTimeout(pollTimer);
-    if(!origin||document.hidden||polling)return;
-    polling=true;
-    const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),9000);
-    try {
-      const result=await fetch(origin+'/api/public/bracket',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
-      if(!result.ok)throw Error();
-      const data=await result.json();
-      if(!Array.isArray(data.matches)||!Array.isArray(data.teams))throw Error();
-      const stamp=JSON.stringify(data,(key,value)=>key==='elapsed'?undefined:value);
-      offline=pending=false;
-      if(stamp!==signature){bracket=data;render();signature=stamp;}
-    }catch{offline=true;}
-    finally{
-      clearTimeout(timeout);polling=false;status();
-      if(!document.hidden)pollTimer=setTimeout(refresh,offline?8000:4000);
-    }
-  }
-
   // Separate camera passes share one projection. Keep both layers aligned at rest.
   const hero=$('.hero'), stage=$('.gallery'), shots=all('.shot');
   const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -157,7 +124,7 @@
   if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;schedule();
   }).observe(hero);
-  document.addEventListener('visibilitychange',()=>{schedule();refresh();});
+  document.addEventListener('visibilitychange',()=>{schedule();});
   let preferred=navigator.language;
   try {preferred=localStorage.getItem('kinetik-public-language')||preferred;}catch{}
   const query=new URLSearchParams(location.search).get('lang');
@@ -165,7 +132,6 @@
   buttons.forEach((button,i)=>button.addEventListener('click',()=>change(i)));
   change(/^de/i.test(preferred)?2:/^en/i.test(preferred)?1:0);
   $('.languages').hidden=false;
-  if(origin){all('[data-offline]').forEach(el=>el.hidden=true);refresh();}
   schedule();
   if(!light&&!motion?.matches)load(0).catch(()=>{});
 })();

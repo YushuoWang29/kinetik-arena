@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package format="3">
+  <name>kinetik_urdf</name>
+  <version>2.0.0</version>
+  <description>SoccerX ROS2 Humble migration</description>
+  <maintainer email="soccerx@example.org">SoccerX</maintainer>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+  <license>BSD</license>
+</package>

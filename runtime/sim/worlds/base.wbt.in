@@ -1,0 +1,40 @@
+#VRML_SIM R2025a utf8
+EXTERNPROTO "../protos/KinetikRed.proto"
+EXTERNPROTO "../protos/KinetikBlue.proto"
+EXTERNPROTO "../vendor/projects/objects/balls/protos/RobocupSoccerBall.proto"
+EXTERNPROTO "OutdoorStadium.proto"
+
+WorldInfo {
+  basicTimeStep 8
+  optimalThreadCount 4
+  coordinateSystem "NUE"
+  randomSeed 1
+}
+Viewpoint {
+  orientation -0.674861072285 0.674861072285 0.298538215693 2.561362315606
+  position 0 4.35 4.785
+  fieldOfView 1.12
+}
+Background { skyColor [0.26 0.39 0.51] }
+DirectionalLight { direction -0.5 -1 -0.3 intensity 1 ambientIntensity 0.6 }
+DirectionalLight { direction 0.5 -1 0.4 intensity 0.6 }
+OutdoorStadium { detailed FALSE }
+DEF PITCH
+DEF REFEREE Robot {
+  supervisor TRUE
+  controller "arena_referee"
+  name "referee"
+  children [
+    Camera {
+      name "broadcast"
+      translation 0 10 11
+      rotation -0.674861072285 0.674861072285 0.298538215693 2.561362315606
+      width 1280
+      height 720
+      fieldOfView 0.835
+      antiAliasing TRUE
+      near 0.05
+      far 50
+    }
+  ]
+}

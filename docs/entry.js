@@ -30,8 +30,8 @@ window.KinetikEnvelope=async function(record){
     team:['队伍名称','Team name','Teamname'],count:['人数','Team size','Teamgröße'],
     roster:['队伍名单','Team roster','Teammitglieder'],invite:['赛事邀请码','Competition invitation code','Einladungscode'],
     badge:['队徽','Team logo','Teamlogo'],
-    privacy:['队长在本队私有仓库创建加密报名 Issue。请保留邀请码，锁版时需要同一账号和邀请码。只公开队名、队徽、人数和代表方。','The captain submits the encrypted issue in the private team repository. Keep the code and use the same account to lock your entry. Only team name, logo, size and country are public.','Die Teamleitung stellt das verschlüsselte Issue im privaten Repository ein. Zum Festlegen der Version braucht ihr denselben Code und dasselbe Konto. Öffentlich sind nur Teamname, Logo, Größe und Land.'],
-    auto:['确认仓库为私有后，在 main 根目录提交 team.zip 或含 arena.json 的工程，二选一。报名通过后，系统自动检查最新提交，构建成功后挑战基线队。','Check that the repository is private. Commit either team.zip or the project with arena.json at the root of main. After approval, the latest commit is built and tested against the baseline automatically.','Prüft, ob das Repository privat ist. Legt entweder team.zip oder das Projekt mit arena.json im Stammverzeichnis von main ab. Nach Freigabe baut der Server den neuesten Stand und startet das Spiel gegen die Baseline.'],
+    privacy:['队长在本队私有仓库创建加密报名 Issue。请保留邀请码。只公开队名、队徽、人数和代表方。','The captain submits the encrypted issue in the private team repository. Keep the invitation code. Only team name, logo, size and country are public.','Die Teamleitung stellt das verschlüsselte Issue im privaten Repository ein. Hebt den Einladungscode auf. Öffentlich sind nur Teamname, Logo, Größe und Land.'],
+    auto:['只在你们的私有仓库保存策略和版本。用参赛资料中的开发包在 Ubuntu 本地对战。','Keep team code and versions in your private repository. Run practice matches locally with the Ubuntu kit.','Speichert eure Strategie im privaten Repository. Spielt mit dem Ubuntu-Paket lokal gegen die Baseline.'],
     lockTitle:['队长锁定正式赛版本','Captain · Lock tournament version','Teamleitung · Turnierversion festlegen'],
     lockHelp:['用报名时的 GitHub 账号，选择已完成基线试跑的提交。仅在 GitHub 创建 Issue 后，系统才处理最新请求。锁定成功后，该提交会出现 KINETIK Arena / Tournament 状态。','Use the captain’s original GitHub account and a commit that completed a baseline match. Only the latest request is processed, after you create the issue on GitHub. Check the commit for KINETIK Arena / Tournament to confirm the lock.','Nutzt das GitHub-Konto der Anmeldung und einen Commit mit abgeschlossenem Baseline-Spiel. Erst nach dem Anlegen des Issues auf GitHub wird die neueste Anfrage bearbeitet. Bei Erfolg zeigt der Commit den Status KINETIK Arena / Tournament.'],
     sha:['提交 SHA（完整 40 位）','Full commit SHA (40 characters)','Vollständige Commit-SHA (40 Zeichen)'],
@@ -82,7 +82,9 @@ window.KinetikEnvelope=async function(record){
     $('#confirm').removeAttribute('href');$('#send textarea').value='';
     const path=slug(repo.value), base='https://github.com/'+path;
     $('#collab').hidden=!path;
-    lock.hidden=$('#repo-links').hidden=mode!=='team'||!path;
+    lock.hidden=true;
+    $('#results').hidden=true;
+    $('#repo-links').hidden=mode!=='team'||!path;
     if(lock.hidden)lock.open=false;
     const locking=lock.open&&!lock.hidden;
     for(const input of [sha,lockInvite,irreversible])input.disabled=!locking;
@@ -104,7 +106,7 @@ window.KinetikEnvelope=async function(record){
   function display(which){
     mode=which;
     const registration=which==='register';
-    $('#entry-title').textContent=$('.actions [data-route="'+mode+'"]').textContent;
+    $('#entry-title').textContent=$('[data-route="'+mode+'"]').textContent;
     $('#enroll').hidden=!registration;
     if(registration){
       resize();badges(custom&&!form.elements.badge?.value?0:Number(form.elements.badge?.value||1));
@@ -257,7 +259,7 @@ window.KinetikEnvelope=async function(record){
     $('#copy').textContent=t('复制加密内容','Copy encrypted data','Verschlüsselte Daten kopieren');
     $('#confirm').textContent=t('前往 GitHub 确认','Confirm on GitHub','Auf GitHub bestätigen');
     $('#upload').textContent=t('在 GitHub 上传代码','Upload on GitHub','Auf GitHub hochladen');
-    $('#versions').textContent=t('版本与试跑状态','Versions and status','Versionen und Status');
+    $('#versions').textContent=t('版本记录','Version history','Versionsverlauf');
     $('#results').textContent=t('回放与日志','Replays and logs','Videos und Protokolle');
   };
 })();

@@ -1,0 +1,22 @@
+{
+  "projects/joints/protos/HingeJointWithBacklash.proto": {
+    "source": "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/joints/protos/HingeJointWithBacklash.proto",
+    "sha256": "f9d467ccc84780d77d49efeca3128d298f7c4d7c0f2a8706b705d628e439dccf",
+    "bytes": 3558
+  },
+  "projects/objects/balls/protos/RobocupSoccerBall.proto": {
+    "source": "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/balls/protos/RobocupSoccerBall.proto",
+    "sha256": "8ae51ed7122cfd32ee6f42c768c1cd1c5f96e7ebe37caee18bb0c3d5959ef10c",
+    "bytes": 172260
+  },
+  "projects/default/worlds/textures/net.png": {
+    "source": "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/net.png",
+    "sha256": "e096bd968f9a3b87f81f5274dd47fb6d786ffaaaa31cb7c2707c6067ab7869dc",
+    "bytes": 154
+  },
+  "projects/appearances/protos/textures/grass/grass_artificial_base_color.jpg": {
+    "source": "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/grass/grass_artificial_base_color.jpg",
+    "sha256": "e0989b3b859d201eb17e9a085293c86f569d8109284d6d047fe5dcaa2dc96a73",
+    "bytes": 1747552
+  }
+}

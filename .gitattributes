@@ -1,1 +1,11 @@
-* -text
+* text=auto eol=lf
+*.zip binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.stl binary
+*.STL binary
+*.dae -text
+*.wbt -text
+*.proto -text

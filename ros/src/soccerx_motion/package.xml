@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package format="3">
+  <name>soccerx_motion</name>
+  <version>2.0.0</version>
+  <description>SoccerX ROS2 Humble migration</description>
+  <maintainer email="soccerx@example.org">SoccerX</maintainer>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>ament_index_cpp</depend>
+  <depend>bitbots_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>tf2_eigen</depend>
+  <depend>moveit_core</depend>
+  <depend>moveit_ros_planning</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>rosgraph_msgs</depend>
+  <exec_depend>moveit_kinematics</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+  <license>MIT</license>
+  <license>BSD-3-Clause</license>
+</package>

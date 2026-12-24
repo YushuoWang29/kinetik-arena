@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#020f2a">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
   <title>KINETIK Arena · 中德仿真足球机器人对抗赛</title>
   <link rel="icon" href="./logo.svg">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <link rel="stylesheet" href="./tree.css">
-  <link rel="stylesheet" href="./entry.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=31">
+  <link rel="stylesheet" href="./fixtures.css?v=31">
+  <link rel="stylesheet" href="./entry.css?v=31">
   <script defer src="./directory.js"></script>
-  <script defer src="./entry.js?v=6"></script>
+  <script defer src="./entry.js?v=31"></script>
   <script defer src="./config.js"></script>
-  <script defer src="./tree.js?v=4"></script>
-  <script defer src="./site.js?v=6"></script>
+  <script defer src="./results.js"></script>
+  <script defer src="./fixtures.js?v=31"></script>
+  <script defer src="./site.js?v=31"></script>
 </head>
 <body id="top">
-<header class="wrap">
+<header><div class="wrap mast">
   <a class="brand" href="#top" aria-label="KINETIK Arena"><img src="./logo.svg" alt="">KINETIK <em>Arena</em></a>
   <nav>
+    <a href="#bracket" data-key="draw">赛程与积分</a>
     <a href="#rules" data-key="format">比赛规则</a>
-    <a href="#bracket" data-key="draw">晋级图</a>
     <a href="#teams" data-key="teams">参赛队伍</a>
     <a href="#players" data-key="team">参赛资料</a>
     <a hidden data-route="team" data-key="workspace">队伍空间</a>
@@ -32,54 +33,65 @@
     <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
     <button type="button" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
   </div>
-</header>
-<main class="wrap">
+</div></header>
+<main>
   <section class="hero" aria-labelledby="title">
     <div class="gallery">
       <div class="shot active" data-shot="duel"><img class="still" src="./hero.webp" fetchpriority="high" alt=""></div>
       <div class="shot" data-shot="strike"></div>
       <div class="shot" data-shot="save"></div>
     </div>
-    <div class="lead">
+    <div class="lead wrap">
+      <div class="discipline">3<span>v</span>3</div>
       <h1 id="title"><span data-key="line1">中德仿真足球</span> <span data-key="line2">机器人对抗赛</span></h1>
       <div class="actions">
-        <a class="cta primary" data-route="register" hidden data-key="register">参赛报名</a>
-        <a class="cta secondary" data-route="team" hidden data-key="workspace">队伍空间</a>
-
+        <a class="cta primary" href="#players" data-key="team">参赛资料</a>
+        <a class="cta secondary" data-route="register" hidden data-key="register">参赛报名</a>
       </div>
     </div>
   </section>
-  <section id="rules" class="format">
-    <div class="section-title">
-      <h2 data-key="format">比赛规则</h2>
-      <a data-book class="text-link" href="./rules.html?lang=zh" data-key="full">完整规则书</a>
-    </div>
-    <dl>
-      <dt data-key="game">比赛形式</dt><dd data-key="gameText">每队派出一名进攻球员和一名防守球员。两个半场各用一球，同时攻防，互不干扰。进球后仅该半场复位。</dd>
-      <dt data-key="score">计分与决胜</dt><dd data-key="scoreText">比赛计时为 5 分钟仿真时间，进球多者胜。平局加赛各攻一次，依次比较进球、用时、球距球门的最近距离。</dd>
-      <dt data-key="advance">晋级与名次</dt><dd data-key="advanceText">单败淘汰。半决赛胜者角逐冠军，败者争夺季军。其余队伍按止步轮次并列。</dd>
-    </dl>
-  </section>
-  <section id="bracket" class="draw-section">
-    <div class="section-title"><h2 data-key="draw">晋级图</h2><span id="draw-status" role="status" data-key="pending">待抽签</span></div>
-    <div id="path"></div>
-  </section>
-  <section id="teams">
-    <div class="section-title"><h2 data-key="registered">已报名队伍</h2><span id="team-count"></span></div>
-    <ul id="team-list"></ul>
-  </section>
   <section id="players">
-    <div>
-      <h2 data-key="team">参赛资料</h2>
+    <div class="wrap kit">
+      <div class="intro">
+        <h2 data-key="start">本地开赛</h2>
+        <p data-key="setup">Ubuntu 22.04 · ROS 2 Humble · Webots R2025a</p>
+        <a class="cta primary" href="./downloads/KINETIK-3v3.zip" download data-key="all">下载完整开发包</a>
+        <div class="refs">
+          <a class="text-link" data-guide href="https://github.com/YushuoWang29/kinetik-arena#readme" data-key="guide">安装与对战指南</a>
+          <a class="text-link github" href="https://github.com/YushuoWang29/kinetik-arena">GitHub</a>
+        </div>
+      </div>
       <div class="downloads">
         <a href="./downloads/KINETIK-python.zip" download><b>Python 3.10</b><span data-key="zip">下载工程模板</span></a>
         <a href="./downloads/KINETIK-cpp.zip" download><b>C++17</b><span data-key="zip">下载工程模板</span></a>
+        <a href="./downloads/KINETIK-baseline.zip" download><b>Baseline</b><span data-key="levels">下载初级、中级、高级</span></a>
       </div>
-      <a hidden class="text-link" data-route="team" data-key="versions">上传代码与试跑</a>
     </div>
-    <img class="portrait" src="./pose.webp" alt="" loading="lazy">
+  </section>
+  <section id="bracket" class="wrap draw-section">
+    <div class="section-title"><h2 data-key="draw">赛程与积分</h2><span id="draw-status" role="status">待抽签</span></div>
+    <div id="path"></div>
+  </section>
+  <section id="rules" class="wrap format">
+    <div class="section-title">
+      <h2 data-key="format">比赛规则</h2>
+      <div class="refs">
+        <a data-book class="text-link" href="./rules.html?lang=zh" data-key="full">完整规则书</a>
+        <a data-pdf class="text-link" href="./rulebook-zh.pdf" download>PDF</a>
+      </div>
+    </div>
+    <dl>
+      <dt data-key="game">场上对抗</dt><dd data-key="gameText">每队两名前锋、一名门将，共用一球，中圈开球。比赛计时 5 分钟，进球多者获胜。</dd>
+      <dt data-key="score">回合重开</dt><dd data-key="scoreText">球碰到边界反弹。进球或本轮满 120 秒后全场复位。到时球在禁区内，进攻延续至进球或球离开该禁区。</dd>
+      <dt data-key="advance">晋级方式</dt><dd data-key="advanceText">12 队分为 4 组，每组 3 队单循环，前两名晋级八强。淘汰赛从四分之一决赛开始，另设季军赛。</dd>
+    </dl>
+  </section>
+  <section id="teams" class="wrap">
+    <div class="section-title"><h2 data-key="registered">已报名队伍</h2><span id="team-count"></span></div>
+    <ul id="team-list"></ul>
   </section>
 </main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="./logo.svg" alt="">KINETIK <em>Arena</em></a><a href="https://github.com/YushuoWang29/kinetik-arena">github.com/YushuoWang29/kinetik-arena</a></div></footer>
 <dialog id="entry" aria-labelledby="entry-title">
   <div class="section-title"><h2 id="entry-title"></h2><button id="dismiss" type="button">×</button></div>
   <form autocomplete="off" method="post">

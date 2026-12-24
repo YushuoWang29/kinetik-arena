@@ -1,93 +1,97 @@
-# Player API v1 · 球员接口 · Spielerschnittstelle
+# KINETIK Arena · 3v3
 
-[Python](starters/python/) · [C++17](starters/cpp/) · [Home](README.md)
+[中文](#zh) · [English](#en) · [Deutsch](#de) · [Python](starters/python/README.md) · [C++17](starters/cpp/README.md) · [安装 / Setup / Installation](README.md)
 
-| | 中文 | English | Deutsch |
-| --- | --- | --- | --- |
-| `decide` | 进攻与防守各运行一个独立进程。根据当前帧返回动作 | Each player runs separately. Return an action for each observation | Die Spieler laufen getrennt. Liefert pro Beobachtung einen Befehl zurück |
-| `vision` | 用摄像头找球。可以替换视觉算法，输入没有球的真值 | Detect the ball in the image. Replace the vision module freely. No ball coordinates are supplied | Erkennt den Ball im Kamerabild. Das Vision-Modul ist austauschbar. Es gibt keine vorgegebenen Ballkoordinaten |
-| `seq` | SDK 自动匹配帧号。标准输出仅供 SDK 回传指令 | The SDK echoes the frame ID. Reserve stdout for the SDK | Das SDK übernimmt die Bildnummer. Standardausgabe für das SDK freihalten |
-| `stderr` | 调试信息写到标准错误。单条动作须为一行 JSON，含换行最多 4096 字节 | Log to stderr. One JSON line per action, at most 4096 bytes including the newline | Protokolle an stderr schicken. Pro Befehl eine JSON-Zeile mit höchstens 4096 Bytes einschließlich Zeilenumbruch |
+<a id="zh"></a>
+## 中文
 
-## 工程与资源 · Project and limits · Projekt und Grenzen
+**每队只写一个 `decide(s)`。** 输入是一帧全场信息，输出按固定顺序给两名前锋和一名门将各一个动作。两名前锋可互换主攻和接应职责，无需改变数组顺序。入口分别是 [team.py](starters/python/team.py) 和 [team.cpp](starters/cpp/team.cpp)。本地启动器负责通信和编译。
 
-| | 中文 | English | Deutsch |
-| --- | --- | --- | --- |
-| `arena.json` | 根目录清单，UTF-8，最多 4096 字节。只保留模板中的 `api` 和 `language` 两项 | UTF-8 manifest at the root, at most 4096 bytes. Keep only the starter’s `api` and `language` keys | UTF-8-Manifest im Stammverzeichnis, höchstens 4096 Bytes. Nur `api` und `language` aus der Vorlage verwenden |
-| Python 3.10 | `attack.py` 和 `defend.py`。将额外依赖及其全部依赖包以 Linux x86-64 兼容的 wheel 放入 `vendor/wheels/` | `attack.py` and `defend.py`. Put compatible Linux x86-64 wheels for all extra and transitive dependencies in `vendor/wheels/` | `attack.py` und `defend.py`. Alle zusätzlichen und indirekten Abhängigkeiten als passende Linux-x86-64-Wheels unter `vendor/wheels/` ablegen |
-| C++17 | `attack.cpp` 和 `defend.cpp` 分别编译，共享 `shared/*.cpp`、`vendor/include/` 和 `vendor/lib/*.a` | `attack.cpp` and `defend.cpp` build separately with `shared/*.cpp`, `vendor/include/` and `vendor/lib/*.a` | `attack.cpp` und `defend.cpp` werden getrennt mit `shared/*.cpp`, `vendor/include/` und `vendor/lib/*.a` gebaut |
-| ZIP | 64 MiB 压缩、256 MiB 解压、2,048 项。使用普通文件，无软链接、加密或根目录下的 `bin/`、`deps/` | 64 MiB compressed, 256 MiB unpacked, 2,048 entries. Regular files only. No symlinks, encryption or top-level `bin/` or `deps/` | 64 MiB komprimiert, 256 MiB entpackt, 2.048 Einträge. Nur reguläre Dateien. Keine symbolischen Links, Verschlüsselung oder Ordner `bin/` und `deps/` auf oberster Ebene |
-| CPU · RAM | 每个构建任务及每名球员各限 1 核计算额度、2 GiB 内存。离线运行，须能在无 GPU 条件下执行 | Each build and each player has a quota equivalent to one CPU core and 2 GiB RAM. Programs must work offline without a GPU | Pro Build und Spieler gilt ein Kontingent von einem CPU-Kern und 2 GiB RAM. Programme müssen offline ohne GPU laufen |
-| `/tmp` | 工程目录只读，模型及配置用相对路径读取。临时数据写入 `/tmp` | The project directory is read-only. Read models and settings by relative path. Write temporary files to `/tmp` | Das Projektverzeichnis ist schreibgeschützt. Modelle und Einstellungen über relative Pfade lesen. Temporäre Daten unter `/tmp` ablegen |
-| 120 s · 15 s | 离线构建上限 120 秒，两个角色分别用两帧做启动检查，每个角色限 15 秒 | Offline build limit 120 seconds. Each role has 15 seconds to answer two startup frames | Offline-Build bis 120 Sekunden. Jede Rolle hat 15 Sekunden für die Antwort auf zwei Testbilder |
+1. **先判断位置。** 每队都从中点向 **+X** 进攻，面向对方球门时左侧为 **+Y**。己方球门中心为 `(-2.70, 0)`，对方为 `(2.70, 0)`。换成蓝队后，坐标、朝向、比分与双方顺序都会自动转换。无需再镜像。位置和球高用米，角度用弧度。可以直接读取球和全部六名球员，无需识别图像。
+2. **再选择动作。** `go` 接受球场坐标，`walk` 和踢球参数相对机器人身体。先用 `local(p, s.bx, s.by)` 计算球在身前、身左的距离。想朝球门射门，应先调整身体朝向再踢。发出踢球请求后，能否触球取决于实际步态、距离和时机。倒地时返回 `walk()`，运行时自动尝试起身。
+3. **处理时间。** 正常比赛每 **40 毫秒仿真时间** 调用一次，约 **25 Hz**。开球准备、进球停顿和复位时可能跳帧。请用相邻 `ms` 的差值推算速度。每轮从中圈重开后 `epoch` 增加，清空球速、传球目标和上次角色分配等缓存，避免把复位误判为快速移动。碰墙反弹期间沿用同一轮。
+4. **检查返回值。** 参考[接口表](#api)。超出限幅、缺少某人的动作或输出非有限数都会让本地练习报错。用 `stderr` 打调试日志，`stdout` 专供 SDK。每个队伍进程首帧响应超时为 **10 秒**，后续每帧为 **2 秒**。这是排错保护，策略应尽快返回。
 
-### 最小清单 · Minimal manifests · Minimale Manifeste
+<a id="en"></a>
+## English
 
-**Python**
+**Write one `decide(s)` per team.** Each call provides the entire pitch. Return an action for each forward, then one for the keeper. The forwards can exchange tactical roles while retaining their array indices. Edit [team.py](starters/python/team.py) or [team.cpp](starters/cpp/team.cpp). The launcher handles communication and compilation.
 
-```json
-{"api":1,"language":"python"}
-```
+1. **Read the pitch.** Both teams attack along **+X**, with **+Y** to the left when facing the opposing goal. Our goal centre is `(-2.70, 0)`, theirs is `(2.70, 0)`. The SDK already rotates positions and headings for blue and puts your team and score first. Distances and ball height are in metres, angles in radians. The ball and all six poses are available directly.
+2. **Choose actions.** Give `go` a pitch target. Walking and kicking use the robot's local frame. Use `local(p, s.bx, s.by)` to find the ball's forward and left offsets. Face your target before kicking. Contact depends on distance, gait and timing. Return `walk()` for a fallen player while the runtime attempts recovery.
+3. **Track time.** Decisions normally arrive every **40 ms of simulation time** (**25 Hz**). Kickoffs, goals and resets can introduce gaps. Use differences in `ms` for velocity estimates. Each centre restart increments `epoch`. Discard ball history, passing targets and role assignments when this happens. Rebounds keep the same epoch.
+4. **Check your response.** The [API tables](#api) list all bounds. Missing actions, non-finite values or out-of-range commands stop local practice with an error. Send diagnostics to `stderr` and leave `stdout` to the SDK. The local watchdog waits **10 seconds** for the first reply and **2 seconds** thereafter. Return promptly to keep play smooth.
 
-**C++17**
+<a id="de"></a>
+## Deutsch
 
-```json
-{"api":1,"language":"cpp"}
-```
+**Schreibt eine Funktion `decide(s)` für das ganze Team.** Sie erhält den Zustand des gesamten Feldes. Gebt jeweils eine Aktion für beide Stürmer und danach eine für den Torwart zurück. Die Stürmer dürfen ihre Aufgaben tauschen, ihre Indizes bleiben gleich. Bearbeitet [team.py](starters/python/team.py) oder [team.cpp](starters/cpp/team.cpp). Das Startprogramm übernimmt Kommunikation und Kompilierung.
 
-## 控制循环 · Control loop · Steuerung
+1. **Spielfeld lesen.** Beide Teams greifen in Richtung **+X** an. Beim Blick auf das gegnerische Tor zeigt **+Y** nach links. Die eigene Tormitte liegt bei `(-2.70, 0)`, die gegnerische bei `(2.70, 0)`. Für Blau werden Positionen und Winkel bereits gedreht. Das eigene Team und seine Tore stehen immer zuerst. Alle Entfernungen und die Ballhöhe sind in Metern angegeben, Winkel im Bogenmaß. Die Daten des Balls und aller sechs Spieler sind direkt verfügbar.
+2. **Aktionen wählen.** `go` erwartet ein Ziel auf dem Feld. Geh- und Schussbefehle beziehen sich auf den Roboter. Mit `local(p, s.bx, s.by)` erhaltet ihr den Abstand nach vorne und nach links. Richtet den Spieler vor dem Schuss auf das Ziel aus. Der Ballkontakt hängt von Abstand, Gangphase und Zeitpunkt ab. Bei einem Sturz gebt ihr `walk()` zurück. Das System versucht automatisch aufzustehen.
+3. **Zeit beachten.** Im laufenden Spiel erfolgt alle **40 ms Simulationszeit** ein Aufruf (**25 Hz**). Bei Anstößen, Toren und Neustarts entstehen Pausen. Nutzt die Differenz der `ms`-Werte für Geschwindigkeitsschätzungen. Bei jedem neuen Anstoß steigt `epoch`. Löscht dann gespeicherte Ballpositionen, Passziele und Rollenzuweisungen. Beim Abprallen an der Bande bleibt `epoch` gleich.
+4. **Ausgabe prüfen.** Die [Tabellen](#api) zeigen die Grenzwerte. Fehlende Aktionen, nicht endliche Zahlen und ungültige Werte führen im lokalen Spiel zu einem Fehler. Verwendet `stderr` für Diagnosen und überlasst `stdout` dem SDK. Die lokale Zeitüberwachung wartet **10 Sekunden** auf die erste Antwort und danach jeweils **2 Sekunden**. Für ein flüssiges Spiel sollte eure Strategie schnell antworten.
 
-### 输入 · Observations · Beobachtungen
+<a id="api"></a>
+## Frame · 输入 / Input / Eingabe
 
 | Field | 中文 | English | Deutsch |
-| --- | --- | --- | --- |
-| `epoch` | 本侧进攻序号，变化时重置本回合状态。0 为启动试帧，也要响应 | Local attempt number. Reset attempt state when it changes. Reply to the startup probe at 0 as well | Angriffsnummer der eigenen Hälfte. Bei Änderung den Zustand des Angriffs zurücksetzen. Auch auf den Starttest bei 0 antworten |
-| `elapsed` | 全场仿真秒数 | Simulation seconds | Simulationszeit in Sekunden |
-| `me`, `opponent` | 同半场两台机器人的 [x, y, 航向] | Both local players [x, y, yaw] | Beide Spieler der Feldhälfte [x, y, Gierwinkel] |
-| `goal` | 本侧球门中心 [x, y] | Goal centre on this half [x, y] | Tormitte dieser Hälfte [x, y] |
-| `imu` | 横滚、俯仰、航向 | Roll, pitch, yaw | Roll-, Nick-, Gierwinkel |
-| `joints` | 20 个实测关节角 | 20 measured joint angles | 20 gemessene Gelenkwinkel |
-| `image`, `width`, `height`, `focal` | BGRA 字节、宽、高、焦距，单位为像素 | BGRA bytes, width, height, focal length in pixels | BGRA-Bytes, Breite, Höhe, Brennweite in Pixeln |
+|---|---|---|---|
+| `s.ms` | 全场已过毫秒数 | Elapsed match time in ms | Spielzeit in ms |
+| `s.epoch` | 回合编号，从 0 开始 | Round index starting at 0 | Rundennummer ab 0 |
+| `s.goals`, `s.against` | 己方、对方进球 | Goals for and against | Eigene Tore und Gegentore |
+| `s.bx`, `s.by`, `s.height` | 球心位置、离地高度 | Ball centre and height | Ballmittelpunkt und Höhe |
+| `s.us[0..2]` | 己方前锋、边锋、门将 | Our forward, wing, keeper | Eigener Stürmer, Flügelspieler, Torwart |
+| `s.them[0..2]` | 对方，顺序相同 | Opponents in the same order | Gegner in gleicher Reihenfolge |
+| `p.x`, `p.y` | 球员场上位置 | Player position | Spielerposition |
+| `p.yaw` | 朝向，0 为 +X，左转为正 | Heading, 0 along +X, positive left | Blickrichtung, 0 entlang +X, links positiv |
+| `p.up` | 站立判定 | Upright flag | Steht aufrecht |
 
-### 输出 · Actions · Befehle
+## Actions · 动作 / Commands / Befehle
 
-| Field | 中文 | English | Deutsch |
-| --- | --- | --- | --- |
-| `walk` | 前进、向左、自转 [m/s, m/s, rad/s] | Forward, left, turn | Vorwärts, links, drehen |
-| `head` | 颈部偏航、头部俯仰，向下为负 | Yaw, pitch. Down is negative | Gieren, nicken. Nach unten negativ |
-| `kick` | 本机坐标下的球位 x、y 与射门偏航角，球距小于 0.5 m | Local ball x, y and kick yaw. Range below 0.5 m | Ballposition x, y im Roboterrahmen und Schusswinkel. Abstand unter 0,5 m |
-| `stand` | 趴倒用 `front`，仰倒用 `back`。不得同时请求 `kick` | `front` for face down, `back` for face up. Do not combine with `kick` | `front` bei Bauchlage, `back` bei Rückenlage. Nicht mit `kick` kombinieren |
-| `joints` | 单独发送 20 个关节目标，不与其它指令组合 | Send 20 targets alone | 20 Sollwinkel als einzigen Befehl senden |
+| SDK | 中文 | English | Deutsch |
+|---|---|---|---|
+| `local(p,x,y)` | 返回前向、左向距离 | Forward and left offsets | Abstand nach vorne und links |
+| `go(p,x,y)` | 走向场上坐标 | Walk to a pitch point | Feldpunkt anlaufen |
+| `walk()` | 零步速 | Zero walking velocity | Gehgeschwindigkeit null |
+| `walk(forward,left,turn)` | 前进、左移、左转 | Forward, left, turn left | Vorwärts, links, Linksdrehung |
+| `kick(left,speed)` | 左侧或右侧踢球，默认左侧、1.25 | Kick on left or right, default left at 1.25 | Links oder rechts schießen, Standard links mit 1,25 |
 
-**单位 · Units · Einheiten** — m, rad.  
-**关节顺序 · Joint order · Reihenfolge** — neck, head, L_arm_1…3, R_arm_1…3, L_leg_1…6, R_leg_1…6.
+### 限幅 / Limits / Grenzwerte
+
+| Action | Kind | x | y | ω / angle | speed |
+|---|---:|---|---|---|---|
+| `walk` | 0 | −0.24 … +0.54 m/s | −0.24 … +0.24 m/s | −3.2 … +3.2 rad/s | 0 |
+| `kick` | 1 | 0.08 … 0.22 m | −0.14 … +0.14 m | −0.55 … +0.55 rad | 0.5 … 1.5 |
+
+**踢球参数 / Kick parameters / Schussparameter** · `kick(true, 1.25)` → `[1, 0.13, 0.08, 0, 1.25]` · `kick(false, 1.25)` → `[1, 0.13, -0.08, 0, 1.25]` · Python 使用 `True` / `False`。
+
+## 示例 / Examples / Beispiele
+
+**守门员横向跟球 · Keeper tracking · Seitliches Verschieben des Torwarts**
+
+在现有循环中替换门将的远距离防守分支。 · Replace the keeper's deep-guard branch inside the existing loop. · Ersetzt in der Schleife den Zweig für die Torverteidigung bei entferntem Ball.
 
 ```python
-# Python
-return {"walk": [0.05, 0.0, 0.0], "head": [0.0, -0.5]}
+if i == 2 and s.bx > -1.96:
+    target_y = max(-.56, min(.56, s.by * .45))
+    _, left = local(p, -2.42, target_y)
+    commands[i] = walk(0, max(-.20, min(.20, left * 2)), max(-1., min(1., -p.yaw)))
 ```
 
 ```cpp
-// C++17
-Command action;
-action.walk = V3{0.05, 0., 0.};
-action.head = V2{0., -0.5};
-return action;
+if (i == 2 && s.bx > -1.96) {
+    const double target_y = std::clamp(s.by * .45, -.56, .56);
+    const double left = local(p, -2.42, target_y).second;
+    out[i] = walk(0, std::clamp(left * 2, -.20, .20), std::clamp(-p.yaw, -1., 1.));
+}
 ```
 
-### 诊断 · Troubleshooting · Fehlersuche
+**底层协议 / Wire format / Datenformat** · [team_bridge.py](team_bridge.py) · [sdk.py](starters/python/sdk.py) · [sdk.hpp](starters/cpp/sdk.hpp)
 
-| Log | 中文 | English | Deutsch |
-| --- | --- | --- | --- |
-| `SyntaxError`, `error:` | 找到第一处出错的文件和行号，检查前一行的括号与标点 | Check the first reported file and line, including the line above it | Prüft die erste gemeldete Datei und Zeile sowie die Zeile davor |
-| `ModuleNotFoundError` | 在 `vendor/wheels/` 补齐 Linux x86-64、CPython 3.10 的离线依赖 | Include all compatible offline wheels for Linux x86-64, CPython 3.10 in `vendor/wheels/` | Legt alle passenden Wheels für Linux x86-64 und CPython 3.10 unter `vendor/wheels/` ab |
-| `undefined reference` | 检查 `shared/*.cpp` 和 `vendor/lib/*.a` 中的实现 | Check implementations in `shared/*.cpp` and `vendor/lib/*.a` | Prüft die Implementierungen in `shared/*.cpp` und `vendor/lib/*.a` |
-| `Command sequence mismatch` | 保留模板的 `run`，移除额外标准输出 | Keep the starter’s `run` loop and remove extra stdout messages | Behaltet die Schleife `run` bei und entfernt zusätzliche Ausgaben auf stdout |
-| `Kick target must be within 0.5 m` | 使用相对坐标，等平面距离严格小于 0.5 m 再射门 | Use robot-relative coordinates and wait until the planar distance is strictly below 0.5 m | Nutzt roboterrelative Koordinaten und wartet auf einen horizontalen Abstand unter 0,5 m |
-| `stopped until next attempt` | 检查退出、超时或无效动作。故障球员本回合停控，下次本侧开球时平台尝试重启 | Check for a crash, timeout or invalid action. Control stops for this attempt. The platform tries to restart the player at the next local kick-off | Auf Absturz, Zeitüberschreitung oder ungültige Aktion prüfen. Die Steuerung fällt für diesen Angriff aus. Beim nächsten Anstoß dieser Hälfte wird ein Neustart versucht |
+```text
+stdin  (31)  ms epoch goals against bx by height [x y yaw up] × 6
+stdout (15)  [kind x y angle_or_turn speed] × 3
+```
 
-**时效 · Timing · Zeitgrenzen**
-
-- **中文**　返回动作时，观测所属回合必须仍在进行，且观测经过的仿真时间不得超过 0.25 秒。过期动作会被丢弃。正常运行中，单次请求超过 2 秒现实时间未响应会触发停控。
-- **English**　The action must refer to the current attempt and an observation at most 0.25 simulation seconds old. Older actions are discarded. During normal play, a request left unanswered for more than 2 seconds of real time stops player control.
-- **Deutsch**　Der Befehl muss zum laufenden Angriff gehören. Die Beobachtung darf höchstens 0,25 Sekunden Simulationszeit zurückliegen. Ältere Befehle werden verworfen. Im laufenden Betrieb wird die Steuerung nach mehr als 2 Sekunden Echtzeit ohne Antwort gestoppt.
+每次读取一行，输出一行并刷新，最多 2048 字节。 · Read one line, return one flushed line of up to 2048 bytes. · Eine Zeile lesen, eine Zeile mit höchstens 2048 Bytes ausgeben und den Puffer leeren.

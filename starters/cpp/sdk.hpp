@@ -1,117 +1,49 @@
 #pragma once
-// KINETIK Arena player API v1.
-#include <array>
-#include <iostream>
-#include <limits>
-#include <optional>
-#include <string>
-#include <vector>
-#include <cmath>
 #include <algorithm>
-#include <stdexcept>
+#include <array>
+#include <cmath>
+#include <iostream>
+#include <utility>
 
-using V2=std::array<double,2>;
-using V3=std::array<double,3>;
-using Joints=std::array<double,20>;
-
+namespace kinetik {
+struct Pose { double x, y, yaw; bool up; };
 struct Frame {
-    unsigned long long seq=0,epoch=0;
-    double elapsed=0;
-    V3 me{},opponent{};
-    V2 goal{};
-    V3 imu{};
-    Joints joints{};
-    int width=0,height=0;
-    double focal=0;
-    std::vector<unsigned char> image;
+    int ms, epoch, goals, against;
+    double bx, by, height;
+    std::array<Pose,3> us, them;
 };
+using Action = std::array<double,5>;
+using Commands = std::array<Action,3>;
 
-struct Command {
-    std::optional<V3> walk, kick;
-    std::optional<V2> head;
-    std::optional<Joints> joints;
-    std::string stand;
-};
-
-// Optional visual memory and recovery policy, local to one robot.
-struct Baseline {
-    unsigned long long epoch=0;
-    double cooldown=0,last_seen=-1,fallen_at=-1,rising_until=0;
-    V2 estimate{};
-
-    std::optional<Command> recovery(const Frame& f){
-        if(epoch!=f.epoch){*this=Baseline{};epoch=f.epoch;}
-        Command action;
-        action.walk=V3{0,0,0};
-        // An upright trunk alone does not imply that DynUp is finished.
-        if(f.elapsed<rising_until) return action;
-        double roll=f.imu[0],pitch=f.imu[1];
-        if(std::cos(roll)*std::cos(pitch)>=.5){
-            fallen_at=-1;
-            return {};
-        }
-        last_seen=-1;
-        if(fallen_at<0) fallen_at=f.elapsed;
-        if(f.elapsed-fallen_at<.20 || f.elapsed<cooldown) return action;
-        // Prefer supine recovery for a side fall. Include 0.22 s after DynUp.
-        bool front=pitch>.60;
-        rising_until=f.elapsed+(front?4.85:4.52);
-        action.walk.reset();
-        action.stand=front?"front":"back";
-        return action;
-    }
-
-    std::optional<V2> track(const Frame& f,const std::optional<V2>& observed){
-        auto [x,y,yaw]=f.me;
-        double c=std::cos(yaw),s=std::sin(yaw);
-        if(observed){
-            auto [dx,dy]=*observed;
-            estimate={x+c*dx-s*dy,y+s*dx+c*dy};
-            last_seen=f.elapsed;
-            return observed;
-        }
-        if(f.elapsed<last_seen || f.elapsed-last_seen>.160000001) return {};
-        double dx=estimate[0]-x,dy=estimate[1]-y;
-        return V2{c*dx+s*dy,c*dy-s*dx};
-    }
-};
-
-template<typename T>
-inline void field(const char* name, const std::optional<T>& value){
-    if(!value) return;
-    std::cout<<",\""<<name<<"\":[";
-    for(size_t i=0;i<value->size();++i) std::cout<<(i?",":"")<<(*value)[i];
-    std::cout<<"]";
+inline Action walk(double forward=0, double left=0, double turn=0) {
+    return {0, forward, left, turn, 0};
 }
-
-inline int run(Command (*decide)(const Frame&)){
-    std::ios_base::sync_with_stdio(false);
-    // Preserve the same double values on the wire as the Python template.
-    std::cout.precision(std::numeric_limits<double>::max_digits10);
-    Frame f;
-    // Fixed six-byte marker for protocol v1.
-    const std::string protocol_v1{0x54,0x48,0x4d,0x4f,0x53,0x31};
-    std::string marker;
-    while(std::cin>>marker){
-        if(marker!=protocol_v1) throw std::runtime_error("Expected a protocol v1 observation");
-        std::cin>>f.seq>>f.epoch>>f.elapsed;
-        for(auto& x:f.me) std::cin>>x;
-        for(auto& x:f.opponent) std::cin>>x;
-        for(auto& x:f.goal) std::cin>>x;
-        for(auto& x:f.imu) std::cin>>x;
-        for(auto& x:f.joints) std::cin>>x;
-        std::cin>>f.width>>f.height>>f.focal;
-        if(!std::cin || std::cin.get()!='\n' || f.width<=0 || f.height<=0 ||
-           f.width>1920 || f.height>1080) throw std::runtime_error("Invalid dimensions");
-        f.image.resize(f.width*f.height*4);
-        std::cin.read(reinterpret_cast<char*>(f.image.data()),f.image.size());
-        if(!std::cin) throw std::runtime_error("Truncated BGRA image");
-        auto action=decide(f);
-        std::cout<<"{\"seq\":"<<f.seq;
-        field("walk",action.walk); field("head",action.head);
-        field("kick",action.kick); field("joints",action.joints);
-        if(!action.stand.empty()) std::cout<<",\"stand\":\""<<action.stand<<"\"";
-        std::cout<<"}"<<std::endl;
+inline Action kick(bool left=true, double speed=1.25) {
+    return {1, .13, left ? .08 : -.08, 0, speed};
+}
+inline std::pair<double,double> local(Pose p, double x, double y) {
+    double dx=x-p.x, dy=y-p.y, c=std::cos(p.yaw), s=std::sin(p.yaw);
+    return {dx*c+dy*s, dy*c-dx*s};
+}
+inline Action go(Pose p, double x, double y) {
+    auto [f,l] = local(p,x,y);
+    double a=std::atan2(l,f);
+    if (!p.up || std::hypot(f,l)<.035) return walk();
+    return walk(std::abs(a)>.72 ? 0 : std::clamp(f*1.6,0.,.39),
+                std::abs(a)>.72 ? 0 : std::clamp(l,-.09,.09),
+                std::clamp(a*2.7,-2.6,2.6));
+}
+inline int run(Commands (*decide)(const Frame&)) {
+    Frame s{};
+    std::cout.precision(15);
+    while(std::cin >> s.ms >> s.epoch >> s.goals >> s.against >> s.bx >> s.by >> s.height) {
+        for(auto *team : {&s.us,&s.them})
+            for(auto &p : *team)
+                if(!(std::cin >> p.x >> p.y >> p.yaw >> p.up)) return 2;
+        for(auto action : decide(s))
+            for(double value : action) std::cout << value << ' ';
+        std::cout << std::endl;
     }
-    return 0;
+    return std::cin.eof() ? 0 : 2;
+}
 }

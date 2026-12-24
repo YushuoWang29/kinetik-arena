@@ -1,12 +1,12 @@
-#entry{width:min(94%,610px);padding:clamp(18px,3vw,34px);color:var(--paper);border:1px solid #534333;border-radius:16px;background:#171410;max-height:91dvh}
-#entry::backdrop{background:#050403dc;backdrop-filter:blur(6px)}
+#entry{--muted:#c3d4ed;--rule:#466183;--paper:white;--ink:#020f2a;color-scheme:dark;width:min(94%,610px);padding:clamp(18px,3vw,34px);color:var(--paper);border:1px solid #245274;border-radius:16px;background:#061d3d;max-height:91dvh}
+#entry::backdrop{background:#020f2ac9;backdrop-filter:blur(6px)}
 body:has(#entry[open]){overflow:hidden}
 #entry .section-title{padding-bottom:4px}
 #entry h2{font-size:clamp(22px,2.2vw,28px)}
 #entry p{font-size:14px;line-height:1.65;margin:.55em 0 1.2em;color:var(--muted)}
 #entry .pair,#roster{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #entry .pair{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-#entry input:not([type=radio],[type=checkbox]){display:block;width:100%;border:1px solid #544839;border-radius:6px;padding:10px 12px;background:#0e0c09;color:inherit;font:inherit;margin-top:7px}
+#entry input:not([type=radio],[type=checkbox]){display:block;width:100%;border:1px solid #33597d;border-radius:6px;padding:10px 12px;background:#03122b;color:inherit;font:inherit;margin-top:7px}
 #entry input:focus-visible{outline:2px solid var(--gold)}
 #entry label,#entry input,#roster input{min-width:0}
 #entry label,#entry legend{font-weight:600;font-size:15px}
@@ -19,7 +19,7 @@ body:has(#entry[open]){overflow:hidden}
 #badges label,#custom-badge{display:block;flex:none;width:clamp(36px,calc((100vw - 123px)/7),60px);aspect-ratio:1;border-radius:50%}
 #badges img{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
 #entry #badges input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-#custom-badge{padding:0;border:1.5px dashed var(--gold);position:relative;color:var(--gold);background:#302516}
+#custom-badge{padding:0;border:1.5px dashed var(--gold);position:relative;color:var(--gold);background:#183157}
 #custom-badge:after{content:"+";position:absolute;inset:0;display:grid;place-items:center;line-height:1;font:400 30px/1 Arial}
 #custom-badge:has(img):after{inset:auto -4px -2px auto;font-size:18px;width:20px;height:20px;background:var(--gold);border-radius:50%;color:var(--ink)}
 #badges input:checked+img,#custom-badge[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
@@ -47,7 +47,7 @@ body:has(#entry[open]){overflow:hidden}
 #lock .consent{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
 #lock .consent input{width:18px;height:18px;flex:none;accent-color:var(--gold);margin:3px 0;cursor:pointer}
 #lock p{overflow-wrap:anywhere}
-#teams{padding:24px 0}
+#teams{padding:54px 0 78px}
 #team-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr));gap:0 36px;list-style:none;padding:0;margin:0}
 #team-list li{display:flex;align-items:center;border-top:1px solid var(--rule);gap:15px;padding:19px 0}
 #team-list img{width:48px;aspect-ratio:1;object-fit:cover;border-radius:50%}

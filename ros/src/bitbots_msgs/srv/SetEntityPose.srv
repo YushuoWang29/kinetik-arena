@@ -1,0 +1,6 @@
+# ROS ENU world frame. Entities: r1, b1, ball. Used for practice and validation.
+string entity
+geometry_msgs/Pose pose
+---
+bool success
+string message

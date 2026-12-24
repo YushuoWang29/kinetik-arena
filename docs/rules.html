@@ -3,218 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0b0a">
+  <meta name="theme-color" content="#061b45">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>竞赛规则 · KINETIK Arena</title>
+  <title>3v3 竞赛规则 · KINETIK Arena</title>
   <link rel="icon" href="./logo.svg">
-  <link rel="stylesheet" href="./rules.css">
-  <script src="./rules.js" defer></script>
+  <link rel="stylesheet" href="./rules.css?v=3v3">
+  <script src="./rules.js?v=3v3" defer></script>
 </head>
 <body id="top">
-  <header class="wrap">
-    <a href="./" class="brand"><img src="./logo.svg" alt="" width="1010" height="882"><span>KINETIK <em>Arena</em></span></a>
-    <div class="tools" hidden>
-      <nav class="languages" aria-label="语言">
-        <a lang="zh-CN" hreflang="zh" href="?lang=zh" aria-current="page">中文</a>
-        <a lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a>
-        <a lang="de" hreflang="de" href="?lang=de" aria-label="Deutsch">DE</a>
-      </nav>
-      <a id="print" href="./rulebook-zh.pdf" download>
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13M6 10l6 6 6-6M4 17v4h16v-4"/></svg>
-        <span data-i18n="print">下载 PDF</span>
-      </a>
+  <header>
+    <div class="wrap bar">
+      <a href="./" class="brand home"><img src="./logo.svg" alt="" width="50" height="41"><span>KINETIK <em>Arena</em></span></a>
+      <div class="tools">
+        <nav class="languages" aria-label="语言">
+          <a lang="zh-CN" hreflang="zh" href="?lang=zh" aria-current="page">中文</a>
+          <a lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a>
+          <a lang="de" hreflang="de" href="?lang=de" aria-label="Deutsch">DE</a>
+        </nav>
+        <a id="print" href="./rulebook-zh.pdf" download>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13M6 10l6 6 6-6M4 17v4h16v-4"/></svg>
+          <span data-i18n="print">下载 PDF</span>
+        </a>
+      </div>
     </div>
   </header>
-  <main class="wrap">
+  <main>
     <div class="cover">
-      <div class="title">
-        <h1 data-i18n="title">竞赛规则</h1>
-        <p data-i18n="name">中德仿真足球机器人对抗赛</p>
+      <div class="wrap inner">
+        <div class="title">
+          <p data-i18n="name">中德仿真足球机器人对抗赛</p>
+          <h1 data-i18n="title">3v3 竞赛规则</h1>
+        </div>
+        <svg class="pitch" viewBox="0 0 660 386" aria-hidden="true">
+          <path fill="#0c4388" d="M84 18h492l24 24v302l-24 24H84l-24-24V42Z"/>
+          <g fill="#0d74a6"><path d="M60 74H134V312H60ZM600 74H526V312H600Z"/></g>
+          <g fill="none" stroke="#b3e8fc" stroke-width="2">
+            <path d="M84 18h492l24 24v302l-24 24H84l-24-24V42ZM330 18v350M60 115H14v156h46M600 115h46v156h-46"/>
+            <path d="M60 74H134V312H60M60 101H91V285H60M600 74H526V312H600M600 101H569V285H600"/>
+            <circle cx="330" cy="193" r="50.5"/>
+          </g>
+          <g stroke="white" stroke-width="3">
+            <g fill="#ff473d"><circle cx="89" cy="193" r="13"/><circle cx="237" cy="164" r="13"/><circle cx="311" cy="264" r="13"/></g>
+            <g fill="#1e8aff"><circle cx="571" cy="193" r="13"/><circle cx="423" cy="222" r="13"/><circle cx="349" cy="122" r="13"/></g>
+          </g>
+          <circle cx="330" cy="193" r="7" fill="#ffcb49"/>
+        </svg>
       </div>
-      <svg class="diagram" viewBox="0 0 620 398" aria-hidden="true">
-        <g class="lines">
-          <path d="M40 19h540v360H40zM310 19v360M40 121H8v156h32M580 121h32v156h-32"/>
-          <path d="M40 49h120v300H40M40 109h60v180H40M580 49H460v300h120M580 109h-60v180h60"/>
-          <circle cx="310" cy="199" r="45"/>
-          <path d="M305 199h10m-5-5v10M125 199h10m-5-5v10M485 199h10m-5-5v10"/>
-        </g>
-        <path class="lane" d="M310 19v360"/>
-        <path class="arrows" d="M194 199h-33m13-13-13 13 13 13M426 199h33m-13-13 13 13-13 13"/>
-        <g class="players">
-          <circle class="red" cx="222" cy="199" r="15"/>
-          <circle class="red" cx="567" cy="199" r="15"/>
-          <circle class="blue" cx="398" cy="199" r="15"/>
-          <circle class="blue" cx="53" cy="199" r="15"/>
-          <circle class="ball" cx="130" cy="175" r="8"/>
-          <circle class="ball" cx="490" cy="223" r="8"/>
-        </g>
-        <g class="labels">
-          <text data-i18n="defBlue" x="65" y="258">蓝守</text>
-          <text data-i18n="attRed" x="218" y="258">红攻</text>
-          <text data-i18n="attBlue" x="402" y="159">蓝攻</text>
-          <text data-i18n="defRed" x="555" y="159">红守</text>
-        </g>
-      </svg>
     </div>
-    <div class="reader">
-      <nav class="contents" aria-labelledby="toc">
-        <h2 data-i18n="contents" id="toc">目录</h2>
-        <ol>
-          <li><a href="#format"><b>01</b><span data-i18n="format">赛制与晋级</span></a></li>
-          <li><a href="#pitch"><b>02</b><span data-i18n="pitch">场地与开球</span></a></li>
-          <li><a href="#play"><b>03</b><span data-i18n="play">计时与回合判定</span></a></li>
-          <li><a href="#tiebreak"><b>04</b><span data-i18n="tiebreak">平分加赛</span></a></li>
-          <li><a href="#entries"><b>05</b><span data-i18n="entries">报名与版本管理</span></a></li>
-          <li><a href="#robots"><b>06</b><span data-i18n="robots">机器人与程序权限</span></a></li>
-          <li><a href="#officials"><b>07</b><span data-i18n="officials">裁判与故障处理</span></a></li>
-        </ol>
+    <div class="reader wrap">
+      <nav class="contents" id="contents">
+        <h2 data-i18n="contents">目录</h2>
+        <ol></ol>
+        <a class="kit" href="https://github.com/YushuoWang29/kinetik-arena"><span data-i18n="kit">选手开发包与示例代码</span><strong>GitHub ↗</strong></a>
       </nav>
       <article>
-      <section id="format" aria-labelledby="format-title">
-        <h2 id="format-title"><b>01</b><span data-i18n="format">赛制与晋级</span></h2>
-        <div class="article">
-          <h3 id="format-1"><b>1.1</b><span data-i18n="format-1">比赛项目</span></h3>
-          <p data-i18n="format-1-text">本赛只设攻防综合项目。每场由两支队伍一对一交锋，各派一台进攻机器人和一台防守机器人。四台机器人同时上场，两端各使用一颗球。</p>
-        </div>
-        <div class="article">
-          <h3 id="format-2"><b>1.2</b><span data-i18n="format-2">抽签与轮空</span></h3>
-          <p data-i18n="format-2-text">主裁确认正式参赛名单后，仅对名单内的队伍抽签。待审及已退赛队伍不入签。首轮优先安排中德队伍交手，余下队伍随机配对。首轮轮空者直接晋级。抽签后签表固定。</p>
-        </div>
-        <div class="article">
-          <h3 id="format-3"><b>1.3</b><span data-i18n="format-3">单败淘汰</span></h3>
-          <p data-i18n="format-3-text">每组对阵只赛一场。胜者按固定签表晋级。两场半决赛的胜者进入决赛，决赛胜者为冠军，负者为亚军。</p>
-        </div>
-        <div class="article">
-          <h3 id="format-4"><b>1.4</b><span data-i18n="format-4">三四名决赛与其余名次</span></h3>
-          <p data-i18n="format-4-text">参赛队达到 4 支时，两场半决赛的负者进行一场三四名决赛，胜者第三，负者第四。其余出局队伍留在原签位，按止步轮次并列，记为八强、十六强等，不另设排位赛。16 支队伍全部参赛时，共赛 16 场，含三四名决赛。</p>
-        </div>
-      </section>
-      <section id="pitch" aria-labelledby="pitch-title">
-        <h2 id="pitch-title"><b>02</b><span data-i18n="pitch">场地与开球</span></h2>
-        <div class="article">
-          <h3 id="pitch-1"><b>2.1</b><span data-i18n="pitch-1">比赛场地</span></h3>
-          <p data-i18n="pitch-1-text">场地长 9 米、宽 6 米。两个球门均位于各自底线中央，门口净宽 2.6 米、净高 1.2 米。裁判按球半径 7 厘米判定过线。</p>
-        </div>
-        <div class="article">
-          <h3 id="pitch-2"><b>2.2</b><span data-i18n="pitch-2">分区与站位</span></h3>
-          <p data-i18n="pitch-2-text">左半场红攻蓝守，右半场蓝攻红守。中线设透明隔墙。两端同时开球，球员可在所处半场内自由移动，守方可以离门出击。另一半场的球员和球不会出现在本侧机器人相机中。</p>
-        </div>
-        <div class="article">
-          <h3 id="pitch-3"><b>2.3</b><span data-i18n="pitch-3">初始位置</span></h3>
-          <p data-i18n="pitch-3-text">攻守机器人回到固定位置。球位按本端进攻序号伪随机生成，距中线 2.7 至 3.3 米，横向偏离场地纵轴不超过 0.5 米。两端相同序号的球位绕场地中心互转 180°，即使开球时间不同也保持对称。加赛按轮次配对球位。</p>
-        </div>
-      </section>
-      <section id="play" aria-labelledby="play-title">
-        <h2 id="play-title"><b>03</b><span data-i18n="play">计时与回合判定</span></h2>
-        <div class="article">
-          <h3 id="play-1"><b>3.1</b><span data-i18n="play-1">常规时间</span></h3>
-          <p data-i18n="play-1-text">常规时间为 5 分钟（300 秒），按仿真时钟计时。每端从开球到一次进攻结束为一个回合，两端分别计时。常规时间结束时，进球较多的队伍获胜，平分则按第四章加赛。</p>
-        </div>
-        <div class="article">
-          <h3 id="play-2"><b>3.2</b><span data-i18n="play-2">回合结束条件</span></h3>
-          <p data-i18n="play-2-text">下列任一情形发生时，本端回合结束。单次进攻时限暂定为 60 秒，当前按此值执行。</p>
-          <table aria-labelledby="play-2">
-            <thead>
-              <tr><th data-i18n="event0_0" scope="col">事件</th><th data-i18n="event0_1" scope="col">裁判判定</th><th data-i18n="event0_2" scope="col">进球数</th></tr>
-            </thead>
-            <tbody>
-              <tr><th data-i18n="event1_0" scope="row">进球</th><td data-i18n="event1_1">整球越过目标球门线且处于两柱之间、横梁下方。无论谁最后触球，均记给本端攻方。</td><td>+1</td></tr>
-              <tr><th data-i18n="event2_0" scope="row">球到中线</th><td data-i18n="event2_1">球到达中线隔墙，球心距中线不超过 8 厘米。</td><td>0</td></tr>
-              <tr><th data-i18n="event3_0" scope="row">球出界</th><td data-i18n="event3_1">整球越过边线，或整球越过底线且未进球。</td><td>0</td></tr>
-              <tr><th data-i18n="event4_0" scope="row">攻方倒地</th><td data-i18n="event4_1">攻方连续倒地 15 秒。机体上轴偏离竖直方向超过 60°，或躯干基准高度低于 20 厘米，均判为倒地。</td><td>0</td></tr>
-              <tr><th data-i18n="event5_0" scope="row">攻方出界</th><td data-i18n="event5_1">攻方整机连续出界 20 秒。所有碰撞体的地面投影均与场地矩形分离，才算整机出界。</td><td>0</td></tr>
-              <tr><th data-i18n="event6_0" scope="row">进攻超时</th><td data-i18n="event6_1">本端进攻达到本回合时限。</td><td>0</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="article">
-          <h3 id="play-3"><b>3.3</b><span data-i18n="play-3">判定顺序</span></h3>
-          <p data-i18n="play-3-text">同一仿真步内，先判球的位置，再依次判攻方倒地、整机出界和超时。最后一步满足进球条件仍计分。</p>
-        </div>
-        <div class="article">
-          <h3 id="play-4"><b>3.4</b><span data-i18n="play-4">单侧复位</span></h3>
-          <p data-i18n="play-4-text">常规时间未满时，仅本端两台机器人和球立即复位并重新开球。另一端继续比赛，总钟不停。守方倒地或出界须自行恢复，不单独触发复位。</p>
-        </div>
-      </section>
-      <section id="tiebreak" aria-labelledby="tiebreak-title">
-        <h2 id="tiebreak-title"><b>04</b><span data-i18n="tiebreak">平分加赛</span></h2>
-        <div class="article">
-          <h3 id="tiebreak-1"><b>4.1</b><span data-i18n="tiebreak-1">同步开球</span></h3>
-          <p data-i18n="tiebreak-1-text">每轮加赛两队同时各攻一次，适用第三章的回合条件。先结束的一端停止计分并等待另一端。加赛进球计入总比分。</p>
-        </div>
-        <div class="article">
-          <h3 id="tiebreak-2"><b>4.2</b><span data-i18n="tiebreak-2">胜负顺序</span></h3>
-          <p data-i18n="tiebreak-2-text">只有一队进球，该队获胜。两队都进球，进球用时较短者获胜。两队都未进球，直接比较本轮最近门距，距离较小者获胜。各项仍相同则再赛一轮，直至分出胜负。</p>
-        </div>
-        <div class="article">
-          <h3 id="tiebreak-3"><b>4.3</b><span data-i18n="tiebreak-3">最近门距</span></h3>
-          <p data-i18n="tiebreak-3-text">取球心在地面上的投影到两门柱内侧之间线段的最短距离。以开球点距离为初值，本端任一机器人首次触球后才更新最小值。进球按零计，距离以米为单位保留六位小数。</p>
-        </div>
-      </section>
-      <section id="entries" aria-labelledby="entries-title">
-        <h2 id="entries-title"><b>05</b><span data-i18n="entries">报名与版本管理</span></h2>
-        <div class="article">
-          <h3 id="entries-1"><b>5.1</b><span data-i18n="entries-1">参赛登记</span></h3>
-          <p data-i18n="entries-1-text">队长凭建队邀请码按官网所示方式报名。网页直报时，队员凭队内码加入。采用 GitHub 时，每队绑定一个独立私有仓库，锁版须用队长的报名账号。公开名单仅列队名、队徽、人数及代表方。</p>
-        </div>
-        <div class="article">
-          <h3 id="entries-2"><b>5.2</b><span data-i18n="entries-2">提交要求</span></h3>
-          <p data-i18n="entries-2-text">每版以 Python 3.10 或 C++17 编写独立的进攻和防守程序。工程 ZIP 压缩后不超过 64 MiB，解压后不超过 256 MiB，最多 2,048 项。GitHub 仓库归档另受 64 MiB 限制。额外依赖须随包提交。</p>
-        </div>
-        <div class="article">
-          <h3 id="entries-3"><b>5.3</b><span data-i18n="entries-3">练习赛</span></h3>
-          <p data-i18n="entries-3-text">攻防程序均通过构建和启动检查后，方可与官方基线队进行私有练习。每队同时最多有一场已预约、排队中或进行中的练习。练习成绩不计入淘汰赛。</p>
-        </div>
-        <div class="article">
-          <h3 id="entries-4"><b>5.4</b><span data-i18n="entries-4">锁版与名单确认</span></h3>
-          <p data-i18n="entries-4-text">队长须在抽签前锁定一个与基线队打完一场完整比赛的版本。该场须完成 300 秒常规时间及必要的加赛，胜负不限。锁定后全赛程不得换版。主裁核验后确认参赛并冻结队伍资料及名单。退赛须在抽签前由主裁登记。</p>
-        </div>
-      </section>
-      <section id="robots" aria-labelledby="robots-title">
-        <h2 id="robots-title"><b>06</b><span data-i18n="robots">机器人与程序权限</span></h2>
-        <div class="article">
-          <h3 id="robots-1"><b>6.1</b><span data-i18n="robots-1">统一环境</span></h3>
-          <p data-i18n="robots-1-text">机器人模型、传感器、电机限位、场地和物理参数统一，禁止修改。允许通过官方接口实现物理可行的动作，包括带球、用手触球和身体接触。禁止利用仿真漏洞或人工遥控。</p>
-        </div>
-        <div class="article">
-          <h3 id="robots-2"><b>6.2</b><span data-i18n="robots-2">可用观测</span></h3>
-          <p data-i18n="robots-2-text">程序获得本半场两台机器人的位姿、目标球门中心、比赛时间、回合编号、本机惯性测量值、20 个关节角及相机图像和内参。平台不提供球的真实坐标。队伍可自行设计视觉、定位和决策算法。</p>
-        </div>
-        <div class="article">
-          <h3 id="robots-3"><b>6.3</b><span data-i18n="robots-3">动作控制</span></h3>
-          <p data-i18n="robots-3-text">可调用行走、转头、踢球和起身动作，也可直接指定 20 个关节的目标角度。直接关节指令须单独发送。踢球与起身不能在同一条指令中请求。</p>
-        </div>
-        <div class="article">
-          <h3 id="robots-4"><b>6.4</b><span data-i18n="robots-4">运行资源</span></h3>
-          <p data-i18n="robots-4-text">构建和球员程序均离线运行。单个构建环境及每个球员环境各限 1 个 CPU 核心的计算额度、2 GiB 内存。参赛程序须能在无 GPU 条件下运行。</p>
-        </div>
-      </section>
-      <section id="officials" aria-labelledby="officials-title">
-        <h2 id="officials-title"><b>07</b><span data-i18n="officials">裁判与故障处理</span></h2>
-        <div class="article">
-          <h3 id="officials-1"><b>7.1</b><span data-i18n="officials-1">比赛控制</span></h3>
-          <p data-i18n="officials-1-text">自动裁判按仿真状态计时、判定回合并记分。每场仅一台主控台负责开赛、暂停和恢复。技术暂停期间，场上物理状态和比赛钟一同冻结。</p>
-        </div>
-        <div class="article">
-          <h3 id="officials-2"><b>7.2</b><span data-i18n="officials-2">球员程序故障</span></h3>
-          <p data-i18n="officials-2-text">比赛中球员程序崩溃、输出无效或运行请求超时，该机器人停止接收控制指令。平台在本端下次开球时尝试重启该程序，故障本身不触发重新开球。</p>
-        </div>
-        <div class="article">
-          <h3 id="officials-3"><b>7.3</b><span data-i18n="officials-3">断线、接管与重赛</span></h3>
-          <p data-i18n="officials-3-text">连续 15 秒现实时间未收到主控信号时，比赛自动暂停。观众掉线不影响比赛。备用裁判台须主动确认接管，接管即暂停。重连或接管后须由主裁确认续赛。平台故障致比赛中止时，主裁可安排重赛，比分和时钟归零。</p>
-        </div>
-        <div class="article">
-          <h3 id="officials-4"><b>7.4</b><span data-i18n="officials-4">弃权</span></h3>
-          <p data-i18n="officials-4-text">已配对且尚未开赛或因故障中止的场次，主裁可登记弃权方及原因。经再次确认，对方获胜，判决记入裁判记录，不计虚拟进球。</p>
-        </div>
-      </section>
+        <noscript><a href="rulebook-zh.pdf">中文 PDF</a> · <a href="rulebook-en.pdf">English PDF</a> · <a href="rulebook-de.pdf">Deutsch PDF</a></noscript>
       </article>
     </div>
   </main>
   <footer class="wrap">
-    <a href="./"><span aria-hidden="true">←</span> KINETIK Arena</a>
-    <a href="#top"><span data-i18n="top">回到顶部</span> <span aria-hidden="true">↑</span></a>
+    <a href="./" class="home">← KINETIK Arena</a>
+    <a href="#top"><span data-i18n="top">回到顶部</span> ↑</a>
   </footer>
 </body>
 </html>

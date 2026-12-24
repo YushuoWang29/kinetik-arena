@@ -1,328 +1,120 @@
-* { box-sizing: border-box }
 :root {
-  --paper: #0d0b0a;
-  --panel: #181512;
-  --type: #fbf8f2;
-  --copy: #d8d3ca;
-  --muted: #b9b0a4;
-  --line: #39332d;
-  --gold: #fab62b;
-  --gutter: clamp(28px, 4.5vw, 66px);
-  --digits: 3.65rem;
-  color-scheme: dark;
-  scroll-padding-top: 30px;
-  background: var(--paper);
-  color: var(--type);
-  font: 16px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  -webkit-text-size-adjust: 100%;
+  font-family: "Segoe UI", Arial, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --navy: #020f2a; --blue: #005dc4; --aqua: #00b8ff; --gold: #ffc03e;
+  --line: #d2dfef; --text: #253d5a; --stripe: #f2f7fd;
+  background: #f7f9fc; color: var(--navy); line-height: 1.5;
 }
-body, header, h1, h2, h3, p, ol { margin: 0 }
-[hidden] { display: none !important }
-::selection { color: #0d0b0a; background: var(--gold) }
-button, a { color: inherit; font: inherit; cursor: pointer; text-decoration: none }
-a:hover, footer a:hover { color: var(--gold) }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
-.wrap { width: min(1180px, 90%); margin-inline: auto }
-header, .brand, .tools, .languages, #print, footer {
-  display: flex;
-  align-items: center;
-}
-header, footer { justify-content: space-between; gap: 16px; padding-block: 22px }
-.brand {
-  gap: 12px;
-  color: var(--gold);
-  font-size: clamp(20px, 1.9vw, 29px);
-  font-weight: 900;
-  letter-spacing: -.05em;
-  font-style: italic;
-  white-space: nowrap;
-}
-.brand img { width: 1.86em; height: auto; aspect-ratio: 1; object-fit: contain; display: block; background: transparent }
-.brand em { font-weight: 600; color: var(--type) }
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol { margin: 0 }
+a { color: inherit; text-decoration: none }
+a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px }
+:where(section, h3, .clause, .contents) { scroll-margin-top: 32px }
+.wrap { max-width: 1200px; width: 90%; margin: auto }
+header { color: white; background: var(--navy) }
+.bar, .tools, .brand, .languages, #print, .inner, footer { display: flex; align-items: center }
+.bar, .inner, footer { justify-content: space-between }
+.bar { padding-block: 17px; gap: 12px; flex-wrap: wrap }
+.brand { gap: 12px; font-size: 22px; font-weight: 900; letter-spacing: -.04em }
+.brand img { width: 44px; height: auto }
+.brand em { color: var(--gold); font-style: normal }
 .tools { gap: 24px }
-.languages {
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--panel);
-}
-.languages a {
-  min-width: 45px;
-  padding: 6px 8px;
-  text-align: center;
-  border-radius: 6px;
-  font-size: 14px;
-  line-height: 1.5;
-  font-weight: 650;
-  color: var(--copy);
-}
-.languages a:hover { color: var(--gold) }
-.languages a[aria-current] { background: var(--gold); color: var(--paper) }
-#print {
-  gap: 9px;
-  font-size: 15px;
-  font-weight: 600;
-  border-radius: 8px;
-  padding: 8px 16px;
-  border: 1px solid #665848;
-  background: none;
-}
-#print:hover { border-color: var(--gold); color: var(--gold) }
-#print svg { stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linejoin: round }
-
-.cover {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(36%, 400px);
-  align-items: center;
-  gap: var(--gutter);
-  padding: clamp(22px, 3vw, 42px) var(--gutter);
-  background: var(--panel);
-  border-block: 1px solid var(--line);
-}
-h1 {
-  font-size: clamp(50px, 6.6vw, 89px);
-  font-weight: 820;
-  letter-spacing: -.045em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
-:lang(en) h1 { font-size: clamp(48px, 5.65vw, 80px) }
-:lang(de) h1 { font-size: clamp(35px, 4vw, 56px) }
-.title p {
-  margin-top: 20px;
-  font-size: clamp(17px, 1.6vw, 22px);
-  line-height: 1.48;
-  text-wrap: balance;
-  color: var(--gold);
-}
-.diagram { display: block; width: 100%; overflow: visible }
-.diagram .lines, .diagram .arrows, .diagram .lane { fill: none; stroke-linejoin: round }
-.diagram .lines { stroke: #61594d; stroke-width: 2.4 }
-.diagram .arrows { stroke: var(--gold); stroke-width: 4.5; stroke-linecap: round }
-.diagram .lane { stroke: var(--gold); stroke-width: 3.2; stroke-dasharray: 10 9 }
-.players { stroke: var(--panel); stroke-width: 4 }
-.players .red { fill: #ff7969 }
-.players .blue { fill: #7eb3ff }
-.players .ball { fill: #fff }
-.diagram .labels {
-  text-anchor: middle;
-  fill: var(--type);
-  stroke: var(--panel);
-  stroke-width: 10;
-  stroke-linejoin: round;
-  paint-order: stroke;
-  font-size: 24px;
-  font-weight: 650;
-}
-
-.reader {
-  display: grid;
-  grid-template-columns: clamp(216px, 21vw, 260px) minmax(0, 1fr);
-  gap: var(--gutter);
-  padding-block: clamp(38px, 5vw, 74px) 72px;
-  align-items: start;
-}
-.contents {
-  position: sticky;
-  top: 26px;
-  max-height: calc(100vh - 52px);
-  overflow: auto;
-}
-.contents h2 { font-size: 20px; margin-bottom: 19px }
+.languages a { font-size: 14px; padding: .45rem .6rem; font-weight: 600; color: #cad6ea }
+.languages a[aria-current],.languages a:hover { color: white; box-shadow: inset 0 -2px var(--aqua) }
+#print { gap: .45em; background: white; color: var(--navy); font-weight: 700; padding: .65em 1em; border-radius: 2em; font-size: .9rem }
+#print:hover { background: #e5f4ff }
+#print svg { stroke: currentColor; fill: none; stroke-width: 2 }
+.cover { color: white; background: radial-gradient(ellipse at 86% 145%, #00addf, transparent 58%), linear-gradient(126deg, #041e5a 12%, #0058ba 85%); position: relative; overflow: hidden }
+.cover::after { content:""; position: absolute; width: 80%; height: 190%; right: -48%; top: -70%; border: 60px solid #9adaff13; border-radius: 50%; transform: rotate(-35deg); pointer-events: none }
+.inner { padding-block: 38px; min-height: 260px; gap: 6%; position: relative; z-index: 1 }
+.title { width: 60% }
+.title p { color: #dcf3ff; font-weight: 600; font-size: clamp(1rem,1.6vw,1.28rem); line-height: 1.35; overflow-wrap: anywhere; hyphens: auto }
+h1 { font-size: clamp(2.3rem,5.3vw,4.7rem); line-height: 1.06; letter-spacing: -.035em; margin-top: 14px }
+.pitch { width: 33%; height: auto }
+.reader { display: grid; grid-template-columns: minmax(195px, 25%) minmax(0,1fr); align-items: start; gap: 6%; margin-block: clamp(30px,4.8vw,68px) }
+.contents { position: sticky; top: 24px }
+.contents h2 { font-size: 1.15rem; margin-bottom: 14px }
 .contents ol { list-style: none; padding: 0 }
-.contents a {
-  display: grid;
-  grid-template-columns: 2.35rem 1fr;
-  align-items: baseline;
-  padding: 12px 10px 12px 16px;
-  font-weight: 540;
-  font-size: 16px;
-  line-height: 1.45;
-  border-left: 2px solid var(--line);
-  color: var(--copy);
-}
-.contents a:focus-visible { outline-offset: -3px }
-.contents a[aria-current] {
-  color: var(--gold);
-  background: var(--panel);
-  border-color: var(--gold);
-  font-weight: 700;
-}
-.contents a:hover { color: var(--gold) }
-.contents b { color: var(--muted); font-size: .9em }
-.contents [aria-current] b { color: inherit }
-article { min-width: 0; max-width: 812px }
-section + section { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 46px }
-article h2, h3 { display: grid; grid-template-columns: var(--digits) minmax(0, 1fr); align-items: baseline }
-article h2 {
-  font-size: clamp(27px, 2.5vw, 35px);
-  line-height: 1.3;
-  letter-spacing: -.025em;
-  margin-bottom: 30px;
-}
-b { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: 0 }
-article h2 b { color: var(--gold); font-size: .88em; font-weight: 720 }
-.article + .article { margin-top: 25px }
-h3 { font-size: 20px; line-height: 1.45; margin-bottom: 7px }
-h3 b { color: var(--gold); font-size: .88em }
-article p, table { margin-left: var(--digits); color: var(--copy) }
-article p { font-size: 17px; line-height: 1.85 }
-:lang(en) article p, :lang(de) article p { line-height: 1.72 }
-article, .contents { overflow-wrap: anywhere; hyphens: auto }
-table {
-  margin-top: 20px;
-  width: calc(100% - var(--digits));
-  font-size: 16px;
-  line-height: 1.65;
-  border-collapse: collapse;
-}
-td, th { text-align: left; vertical-align: top; padding: 14px 15px; border-bottom: 1px solid var(--line) }
-th { color: var(--type); font-weight: 650 }
-thead { background: var(--panel) }
-th:first-child { width: 21% }
-tr > :last-child { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; width: 11% }
-tbody tr:first-child > :last-child { color: var(--gold); font-weight: 750 }
-footer { color: var(--muted); padding-block: 25px; border-top: 1px solid var(--line) }
-footer a { padding-block: 8px }
-footer [aria-hidden] { color: var(--gold) }
-
+.contents a, h3 { display: grid; grid-template-columns: 2.7rem minmax(0,1fr); align-items: baseline }
+.contents a { font-size: 1rem; padding: 16px 8px 16px 0; color: #3b5470; border-bottom: 1px solid var(--line); line-height: 1.35; font-weight: 600 }
+.contents b, article b { font-variant-numeric: tabular-nums; color: var(--blue) }
+.contents a:hover,.contents a[aria-current] { color: var(--blue) }
+.contents a[aria-current] { border-color: var(--blue) }
+.contents a.kit { display: flex; gap: .5em; flex-wrap: wrap; justify-content: space-between; color: var(--blue); font-size: .92rem; border: none }
+.kit strong { white-space: nowrap }
+.contents small, .back { display: none }
+article { background: white; padding: clamp(18px,4vw,58px); border-top: 4px solid #0070df }
+section + section { border-top: 2px solid var(--line); margin-top: 42px; padding-top: 42px }
+article h2 { display: flex; gap: 18px; align-items: baseline; font-size: clamp(1.65rem,3.1vw,2.3rem); line-height: 1.18; letter-spacing: -.02em; margin-bottom: 34px }
+article h2 b { font-weight: 800; letter-spacing: -.04em }
+.clause + .clause { margin-top: 29px }
+h3 { font-size: 1.15rem; line-height: 1.4; margin-bottom: 8px }
+h3 small { display: inline-block; margin-inline-start: .9em; vertical-align: middle; background: #ffefbd; color: #6a4600; font-size: .69em; line-height: 1.7; padding-inline: .5em; font-weight: 600 }
+article p { font-size: 1.055rem; color: var(--text); line-height: 1.75; margin-left: 2.7rem }
+html:lang(zh) article p { line-height: 1.88 }
+table { margin: 16px 0 0 2.7rem; width: calc(100% - 2.7rem); border-collapse: collapse; font-size: .965rem }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+thead { color: white; background: #063675 }
+th:first-child { width: 34% }
+tbody th { font-weight: 600 }
+tbody tr:nth-child(even) { background: var(--stripe) }
+footer { border-top: 1px solid var(--line); padding-block: 26px; color: var(--blue); font-weight: 600 }
 @media screen and (max-width: 900px) {
-  .reader { grid-template-columns: minmax(0, 1fr); padding-block: 30px 48px }
-  .contents { position: static; max-height: none; overflow: visible; padding-bottom: 24px; border-bottom: 1px solid var(--line) }
-  .contents h2 { margin-bottom: 10px }
-  .contents ol { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px }
-  .contents a, .contents a[aria-current] { background: none; color: var(--copy); padding: 8px 0; border: none; grid-template-columns: 2rem 1fr }
-  .contents a:hover, .contents a b { color: var(--gold) }
-  .cover { gap: 22px; padding: 28px 24px }
-  :lang(de) h1 { font-size: 3.95vw }
-  :lang(en) h1 { font-size: 5.5vw }
-  .diagram .labels { font-size: 26px }
+  .reader { display: block }
+  .contents { position: static; margin-bottom: 28px }
+  .contents ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px }
+  .contents a { height: 100% }
+  .contents h2 { margin-bottom: 0 }
+  .inner { min-height: 190px }
 }
-@media screen and (max-width: 680px) {
-  :root { --digits: 2.7rem; --gutter: 28px }
-  .wrap { width: min(92%, 600px) }
-  header { padding-block: 15px; gap: 8px }
-  .brand { font-size: 18px; gap: 7px }
-  .brand img { width: 36px }
-  .tools { gap: 8px }
-  .languages { padding: 2px }
-  .languages a { min-width: 35px; padding: 7px 5px; font-size: 13px }
-  #print { width: 37px; height: 37px; padding: 7px; justify-content: center }
-  #print span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  .cover { grid-template-columns: 1fr; justify-items: center; gap: 22px; text-align: center }
-  h1 { font-size: 45px }
-  :lang(de) h1 { font-size: min(7.75vw, 42px) }
-  :lang(en) h1 { font-size: min(8vw, 42px) }
-  .title p { margin-top: 12px; font-size: 16px }
-  .diagram { width: min(100%, 330px) }
-  .article + .article { margin-top: 22px }
-  article h2 { font-size: 25px; margin-bottom: 21px }
-  h3 { font-size: 18px }
-  article p, table { margin-left: 0; width: 100% }
-  article p { font-size: 16px }
-  section + section { margin-top: 36px; padding-top: 32px }
-  .contents ol { gap: 0 12px }
-  .contents a { font-size: 15px }
-  table { font-size: 15px }
-  td, th { padding: 11px 6px }
-  th:first-child { width: 23% }
-  footer { font-size: 15px }
+@media screen and (max-width: 640px) {
+  .inner { display: block; padding-block: 28px }
+  .title { width: 100% }
+  .pitch { width: min(85%,280px); display: block; margin: 25px auto 0 }
+  .bar,.tools { gap: 10px }
+  .tools { width: 100%; justify-content: space-between }
+  .languages a { padding-inline: 7px }
+  article { margin-inline: -5.55%; padding: 28px 5% }
+  article p { margin: 0; font-size: 1rem }
+  table { margin-left: 0; width: 100%; font-size: .895rem }
+  th,td { padding: 7px }
+  .contents ol { display: block }
+  .contents a { padding: 12px 0 }
+  h3 { grid-template-columns: 2.25rem minmax(0,1fr) }
+  article h2 { gap: 12px }
 }
-@media screen and (max-width: 490px) {
-  :lang(en) .contents ol, :lang(de) .contents ol { grid-template-columns: 1fr }
-  :lang(en) .contents a, :lang(de) .contents a { padding-block: 5px }
-}
-@media screen and (max-width: 375px) {
-  .wrap { width: 94% }
-  .brand { font-size: 16px; gap: 5px }
-  .brand img { width: 29px }
-  .languages a { min-width: 32px; padding-inline: 3px }
-  .tools { gap: 4px }
-  header { flex-wrap: wrap }
-  .contents ol { gap: 0 8px }
-  .contents a { font-size: 14px }
-  .contents a, .contents a[aria-current] { grid-template-columns: 1.6rem 1fr }
-  .cover { padding-inline: 14px }
-}
-
 @page {
   size: A4 portrait;
-  margin: 14mm 15mm 15mm;
-  @bottom-left {
-    content: "KINETIK Arena";
-    font-family: Arial, sans-serif;
-    font-size: 9pt;
-    color: #444;
-  }
-  @bottom-right {
-    content: counter(page) " / " counter(pages);
-    font-family: Arial, sans-serif;
-    font-variant-numeric: tabular-nums;
-    font-size: 9pt;
-    text-align: right;
-    color: #333;
-  }
+  margin: 16mm 17mm 17mm;
+  @bottom-left { content: "KINETIK Arena    /    3v3"; font: 700 9pt Arial,sans-serif; color: #063675 }
+  @bottom-right { content: counter(page) " / " counter(pages); color: #465c78; font: 9pt Arial,sans-serif }
 }
 @media print {
-  :root {
-    --paper: white;
-    --panel: white;
-    --line: #bcbcbc;
-    --type: black;
-    --copy: #161616;
-    --muted: #444;
-    --gold: #222;
-    --digits: 10.5mm;
-    color-scheme: light;
-    font-size: 10pt;
-  }
+  :root { background: white; font-family: Arial, "Microsoft YaHei", "Noto Sans CJK SC",sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact }
   .wrap { width: 100%; max-width: none }
-  header { padding: 0 0 2mm }
-  .brand { gap: 2mm; font-size: 14pt }
+  .tools,footer { display: none }
+  .bar { padding: 4mm 9mm }
+  .brand { font-size: 14pt; gap: 2.5mm }
   .brand img { width: 10mm }
-  .tools, footer { display: none }
-  .cover { grid-template-columns: 1fr 49mm; gap: 7mm; padding: 3mm 0; break-inside: avoid }
-  h1, :lang(en) h1, :lang(de) h1 { font-size: 25pt }
-  .title p { font-size: 11pt; margin-top: 2mm }
-  .diagram .ball { fill: black; stroke: white }
-  .diagram .lines { stroke: #999 }
-  .diagram .players .red { fill: #c32811 }
-  .diagram .players .blue { fill: #1457c7 }
-  .reader { display: block; padding: 0 }
-  .contents { position: static; max-height: none; overflow: visible; padding: 3mm 0; margin-bottom: 5mm; border-bottom: 1px solid var(--line) }
-  .contents h2 { display: none }
-  .contents ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4mm }
-  .contents a, .contents a[aria-current] { font-size: 9.5pt; padding: .4mm 0; border: none; color: black; font-weight: 500; grid-template-columns: 7mm 1fr }
-  article { max-width: none }
-  section + section { margin-top: 6mm; padding-top: 5mm }
-  #play, #entries, #officials { break-before: page; border-top: 0; margin-top: 0; padding-top: 0 }
-  article h2 { font-size: 16pt; margin-bottom: 3mm; break-after: avoid }
-  h3 { font-size: 11pt; margin-bottom: .6mm; break-after: avoid }
-  .article + .article { margin-top: 3.2mm }
-  .article { break-inside: avoid }
-  article p, :lang(en) article p, :lang(de) article p { font-size: 10.3pt; line-height: 1.48 }
-  table { margin-top: 2mm; font-size: 9.6pt; line-height: 1.4 }
-  tr { break-inside: avoid }
-  th, td { padding: 1.3mm 2mm }
-  thead th { border-top: 1pt solid #444 }
-  :is(html:lang(en), html:lang(de)) {
-    .cover { padding-block: 2mm }
-    .contents { padding-block: 2mm; margin-bottom: 3.5mm }
-    section + section { margin-top: 4mm; padding-top: 3.5mm }
-    article h2 { font-size: 15pt; margin-bottom: 2.5mm }
-    h3 { font-size: 10.6pt; margin-bottom: .35mm }
-    .article + .article { margin-top: 2.5mm }
-    article p { font-size: 9.9pt; line-height: 1.38 }
-    table { font-size: 9.4pt; line-height: 1.35 }
-    th, td { padding-block: 1.1mm }
-  }
-  :is(#entries, #robots) p { line-height: 1.5 }
-  html:lang(zh) :is(#entries, #robots) p { line-height: 1.65 }
-  :is(#entries, #robots) h3 { margin-bottom: .8mm }
-  :is(#entries, #robots) .article + .article { margin-top: 3.5mm }
-  #officials h2 { margin-bottom: 6mm }
-  #officials h3 { font-size: 11.5pt; margin-bottom: 1.5mm }
-  #officials .article + .article { margin-top: 7mm }
-  #officials p { line-height: 1.7; font-size: 10.5pt }
+  .inner { display: block; text-align: center; padding: 12mm 5mm 10mm; min-height: initial }
+  .title { width: 100% }
+  .title p { font-size: 12pt }
+  h1 { font-size: 32pt; margin-top: 3mm }
+  .pitch { width: 124mm; margin: 9mm auto 0; display: block }
+  .reader,article { display: block; margin: 0; padding: 0; border: 0 }
+  .contents { position: static; margin-top: 13mm }
+  .contents h2 { font-size: 16pt; margin: 0 0 3mm }
+  .contents a,.contents a[aria-current] { color: var(--navy); font-size: 12pt; padding: 3.2mm 0; border-color: var(--line); grid-template-columns: 13mm 1fr 9mm }
+  .contents small { display: block; text-align: right; color: #435b77 }
+  .contents a.kit { font-size: 11pt; margin-top: 4mm }
+  section,section + section { break-before: page; margin: 0; padding: 6mm 0 0; border-top: 2mm solid var(--blue) }
+  article h2 { font-size: 23pt; gap: 6mm; margin-bottom: 9mm; break-after: avoid }
+  .clause { break-inside: avoid }
+  .clause + .clause { margin-top: 6.5mm }
+  h3 { grid-template-columns: 11mm 1fr; font-size: 12.5pt; margin: 0 0 1.7mm; break-after: avoid }
+  article p, html:lang(zh) article p { font-size: 11pt; line-height: 1.5; margin-left: 11mm }
+  html:lang(zh) article p { font-size: 11.5pt; line-height: 1.73 }
+  html:lang(zh) .clause + .clause { margin-top: 8.5mm }
+  table { margin: 3mm 0 0 11mm; width: calc(100% - 11mm); font-size: 10pt; line-height: 1.32 }
+  th,td { padding: 1.65mm 2.4mm }
+  .back { display: block; margin-top: 7mm; font-size: 9.5pt; color: var(--blue); text-align: right }
 }

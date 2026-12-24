@@ -1,0 +1,59 @@
+name: Ubuntu practice
+on:
+  push:
+    paths:
+      - 'arena.py'
+      - 'team_bridge.py'
+      - 'starters/**'
+      - 'runtime/**'
+      - 'ros/**'
+      - '*.sh'
+      - '.github/workflows/practice.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: practice-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  controllers:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 arena.py check python cpp
+  local-game:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Ubuntu
+        run: bash install.sh
+        env:
+          DEBIAN_FRONTEND: noninteractive
+          ARENA_ROS_MIRROR: http://packages.ros.org/ros2/ubuntu
+      - run: bash doctor.sh
+      - name: Exercise six robots, both languages and two baseline levels
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          /usr/bin/python3 arena.py play python low --headless --seconds 3 --out runs/python
+          /usr/bin/python3 arena.py play cpp high --headless --seconds 3 --out runs/cpp
+          /usr/bin/python3 - <<'PY'
+          import json,pathlib
+          for name in ['python','cpp']:
+              p=pathlib.Path('runs')/name
+              assert json.loads((p/'outcome.json').read_text())['seconds']==3
+              rows=list(map(json.loads,(p/'game.jsonl').read_text().splitlines()))
+              assert rows[-1]['t']==3000 and len(rows[-1]['players'])==6
+              assert any(r['walk'].get('ra') and any(r['walk']['ra']) for r in rows)
+          PY
+      - name: Logs on failure
+        if: failure()
+        run: |
+          for f in runs/*/{failed,webots.log,motion.log,red.log}; do
+            if test -f "$f"; then echo "$f"; tail -n 60 "$f"; fi
+          done

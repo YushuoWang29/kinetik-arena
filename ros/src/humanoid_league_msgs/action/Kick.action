@@ -1,0 +1,6 @@
+geometry_msgs/Vector3 ball_pos
+geometry_msgs/Vector3 target
+---
+bool successful
+---
+uint8 percent_done
