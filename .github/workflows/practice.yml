@@ -45,23 +45,29 @@ jobs:
         run: bash install.sh
         env:
           DEBIAN_FRONTEND: noninteractive
-          ARENA_ROS_MIRROR: http://packages.ros.org/ros2/ubuntu
       - run: bash doctor.sh
-      - name: Exercise six robots, both languages and two baseline levels
+      - name: Exercise six robots, both languages and all three baseline levels
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
-          xvfb-run -a -s "-screen 0 1280x720x24" /usr/bin/python3 arena.py play python low --seconds 10 --out runs/python
+          /usr/bin/python3 arena.py play python low --headless --seconds 10 --out runs/python
           /usr/bin/python3 arena.py play cpp high --headless --seconds 10 --out runs/cpp
+          cp -r starters/python my_team
+          /usr/bin/python3 arena.py play medium ./my_team --headless --seconds 10 --out runs/away
           /usr/bin/python3 - <<'PY'
           import json,pathlib
-          for name in ['python','cpp']:
+          for name,red,blue in [('python','python','low'),('cpp','cpp','high'),('away','medium','my_team')]:
               p=pathlib.Path('runs')/name
+              config=json.loads((p/'settings.json').read_text())
+              assert [config['teams'][s]['name'] for s in ('red','blue')]==[red,blue]
+              side='blue' if name=='away' else 'red'
+              assert config[side]=='custom' and len(config['teams'][side]['entry_sha256'])==64
+              player=side[0]+'a'
               assert json.loads((p/'outcome.json').read_text())['seconds']==10
               rows=list(map(json.loads,(p/'game.jsonl').read_text().splitlines()))
               assert rows[-1]['t']==10000 and len(rows[-1]['players'])==6
-              assert any(r['players']['ra']!=rows[0]['players']['ra'] for r in rows)
-              assert any(r['walk'].get('ra') and any(r['walk']['ra']) for r in rows)
+              assert any(r['players'][player]!=rows[0]['players'][player] for r in rows)
+              assert any(r['walk'].get(player) and any(r['walk'][player]) for r in rows)
           PY
       - name: Logs on failure
         if: failure()

@@ -31,18 +31,18 @@ bash run.sh runs/first-game --red high --blue medium
 
 ## 下载与重装 · Downloads · Downloads
 
-安装器用临时 APT 源安装软件包，不改写系统源配置。默认使用 Ubuntu 官方源和清华 ROS 2 镜像。若本地网络受限，可以选择一条合适的命令重新安装。只要系统包已就绪，重新构建可用最后一条命令。所有外部下载校验均须通过。
+安装器用临时 APT 源安装软件包，不改写系统源配置。默认使用 Ubuntu 官方源和 ROS 2 官方签名源。若本地网络受限，可以选择一条合适的命令重新安装。只要系统包已就绪，重新构建可用最后一条命令。所有外部下载校验均须通过。
 
-APT installs system packages using a temporary source list. The defaults are Ubuntu and the TUNA ROS 2 mirror. If a mirror is unreachable, choose an alternative below. Use the final command for rebuilds once all packages are installed. Keep checksum verification enabled.
+APT installs system packages using a temporary source list. The defaults are the Ubuntu and ROS 2 signed upstream repositories. If a mirror is unreachable, choose an alternative below. Use the final command for rebuilds once all packages are installed. Keep checksum verification enabled.
 
-APT installiert Systempakete mit einer temporären Quellenliste. Voreingestellt sind Ubuntu und der TUNA-Spiegel für ROS 2. Bei Bedarf einen anderen Spiegel wählen. Die letzte Zeile baut das Projekt mit bereits installierten Systempaketen neu. Prüfsummen beibehalten.
+APT installiert Systempakete mit einer temporären Quellenliste. Voreingestellt sind die signierten Ubuntu- und ROS-2-Paketquellen. Bei Bedarf einen anderen Spiegel wählen. Die letzte Zeile baut das Projekt mit bereits installierten Systempaketen neu. Prüfsummen beibehalten.
 
 ```bash
-# Ubuntu mirror in China
-ARENA_UBUNTU_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ubuntu bash install.sh
+# Ubuntu and ROS 2 mirrors in China
+ARENA_UBUNTU_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ubuntu ARENA_ROS_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu bash install.sh
 
-# ROS 2 upstream, signed APT metadata
-ARENA_ROS_MIRROR=http://packages.ros.org/ros2/ubuntu bash install.sh
+# ROS 2 mirror only
+ARENA_ROS_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu bash install.sh
 
 # Rebuild with one compiler job
 ARENA_BUILD_JOBS=1 bash install.sh --build-only

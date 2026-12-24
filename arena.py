@@ -2,6 +2,8 @@
 """Run a trusted local team or the official baselines. Use Python 3.10 on Ubuntu."""
 import argparse
 from datetime import datetime
+import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -38,11 +40,16 @@ def build(team, out):
     return out
 
 
+def team_dir(name):
+    path = ROOT/'starters'/name if name in ('python', 'cpp') else Path(name).resolve()
+    return path if path.is_dir() else path.parent
+
+
 def check(name, target, log):
     if target is None:
         print('Built-in baseline:', name)
         return
-    worker=TeamProcess('r',target,log)
+    worker=TeamProcess('r',target,log,team_dir(name))
     try:
         from math import pi
         poses = {'ra':(-.93,.29,-.31,1), 'rw':(-.19,-.71,.05,1),'rd':(-2.41,0,0,1),
@@ -91,10 +98,20 @@ def main():
             target=build(team,tmp/color)
             key='KINETIK_'+color.upper()
             env.pop(key,None)
+            env.pop(key+'_META',None)
+            env.pop(key+'_DIR',None)
             if target:
                 check(team,target,tmp/(color+'.log'))
                 env[key]=str(target)
-            cmd+=['--'+color,'high' if target else team]
+                folder=team_dir(team)
+                src=target if target.suffix=='.py' else (Path(team).resolve() if Path(team).is_file() else folder/'team.cpp')
+                env[key+'_DIR']=str(folder)
+                env[key+'_META']=json.dumps({
+                    'name':team if team in ('python','cpp') else folder.name,
+                    'language':'python' if src.suffix=='.py' else 'cpp',
+                    'entry':src.name,'entry_sha256':hashlib.sha256(src.read_bytes()).hexdigest()
+                })
+            cmd+=['--'+color,'custom' if target else team]
         print(f'Red: {args.red}  Blue: {args.blue}\nMatch folder: {dest}',flush=True)
         result=subprocess.run(cmd,cwd=ROOT,env=env)
         if result.returncode:

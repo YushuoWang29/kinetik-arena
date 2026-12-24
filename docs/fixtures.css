@@ -74,3 +74,6 @@
  .fx-table .fx-pts,.fx-table .fx-gd{width:12%}
  .fx-tabs button{font-size:14px}
 }
+
+
+@media(max-width:510px){.fx-pair{grid-template-columns:15% 1fr 15% 1fr 17%}.fx-id{font-size:10px}}

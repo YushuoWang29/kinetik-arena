@@ -59,7 +59,7 @@ python3 arena.py check python cpp</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Add <code>--headless</code> without a graphical desktop. Each game gets a new timestamped folder in <code>runs/</code>. Read <code>outcome.json</code> for scores and timing and <code>game.jsonl</code> for player and ball states, commands, goals and restarts. Local practice allows draws and does not start knockout overtime.</p>
+<p>Add <code>--headless</code> without a graphical desktop. Each game gets a new timestamped folder in <code>runs/</code>. Read <code>outcome.json</code> for scores and timing and <code>game.jsonl</code> for player and ball states, commands, goals and restarts. <code>settings.json</code> records each team and the SHA-256 of any custom entry file under <code>teams</code>. Use <code>--headless</code> if graphics are slow. Local practice allows draws and does not start knockout overtime.</p>
 <h2 id="4--make-your-team">4 · Make your team</h2>
 <p>Copy the whole starter directory, including its SDK. For C++, replace <code>starters/python</code> with <code>starters/cpp</code> below. Compilation is automatic. Use the launcher. An isolated team process waits for game input.</p>
 <pre class="bash"><code>cp -r starters/python my_team

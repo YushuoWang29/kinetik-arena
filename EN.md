@@ -41,7 +41,7 @@ Choose one command. **Red comes first, blue second.** Start with 30 seconds. Omi
 | Python · C++ | `python3 arena.py play python cpp` |
 | Two baselines | `python3 arena.py play medium high` |
 
-Add `--headless` without a graphical desktop. Each game gets a new timestamped folder in `runs/`. Read `outcome.json` for scores and timing and `game.jsonl` for player and ball states, commands, goals and restarts. Local practice allows draws and does not start knockout overtime.
+Add `--headless` without a graphical desktop. Each game gets a new timestamped folder in `runs/`. Read `outcome.json` for scores and timing and `game.jsonl` for player and ball states, commands, goals and restarts. `settings.json` records each team and the SHA-256 of any custom entry file under `teams`. Use `--headless` if graphics are slow. Local practice allows draws and does not start knockout overtime.
 
 ## 4 · Make your team
 

@@ -58,10 +58,11 @@ def full_reset(epoch,reason='opening'):
     place_ball((0.,0.))
     coaches=[]
     for c,key in [('r','red'),('b','blue')]:
-        path = os.getenv('KINETIK_'+key.upper())
-        if path:
+        if opts[key]=='custom':
+            variable='KINETIK_'+key.upper()
             if c not in controllers:
-                controllers[c] = TeamProcess(c, path, run/(key+'.log'))
+                controllers[c] = TeamProcess(c, os.environ[variable], run/(key+'.log'),
+                                             os.environ[variable+'_DIR'])
             coaches.append(controllers[c])
             continue
         team = coach_for(c,opts[key],opts['pace'],seq,False,opts['drag'],opts.get('balanced',False))

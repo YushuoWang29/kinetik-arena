@@ -22,7 +22,7 @@ cd ~/kinetik</code></pre>
 <h2 id="2--安装并检查">2 · 安装并检查</h2>
 <pre class="bash"><code>bash install.sh
 python3 arena.py check python cpp</code></pre>
-<p>第一条安装系统依赖，下载并校验 <strong>Webots R2025a</strong> 和场景资源，构建 <strong>ROS 2 Humble</strong> 运动节点并自动运行 <code>doctor.sh</code>。看到 <strong>Ready.</strong> 后执行第二条。两个 <strong>PASS</strong> 表示 Python 与 C++17 各完成五帧输入输出检查，尚未启动仿真。只改策略时无需重装。</p>
+<p>第一条安装系统依赖，下载并校验 <strong>Webots R2025a</strong> 和场景资源，构建 <strong>ROS 2 Humble</strong> 运动节点并自动运行 <code>doctor.sh</code>。看到 <strong>Ready.</strong> 后执行第二条。两个 <strong>PASS</strong> 表示 Python 与 C++17 各完成五帧输入输出检查，尚未启动仿真。只改策略时无需重装。软件源连接失败时，请用<a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/SETUP.md">国内镜像安装命令</a>重试。</p>
 <h2 id="3--与-baseline-开赛">3 · 与 baseline 开赛</h2>
 <p>挑一行运行。<strong>第一个队名为红队，第二个为蓝队。</strong> 先试 30 秒，去掉 <code>--seconds 30</code> 即为完整的 <strong>5 分钟仿真赛</strong>。Webots 窗口会在比赛结束后自动关闭，终端输出比分。</p>
 <table>
@@ -59,7 +59,7 @@ python3 arena.py check python cpp</code></pre>
 </tr>
 </tbody>
 </table>
-<p>没有图形桌面时加 <code>--headless</code>。每场在 <code>runs/</code> 下自动新建时间戳目录。<code>outcome.json</code> 是比分和耗时，<code>game.jsonl</code> 记录六名球员、球、指令、进球与复位。命令行练习允许平局，不会自动进入淘汰赛加时。</p>
+<p>没有图形桌面时加 <code>--headless</code>。每场在 <code>runs/</code> 下自动新建时间戳目录。<code>outcome.json</code> 是比分和耗时，<code>game.jsonl</code> 记录六名球员、球、指令、进球与复位。<code>settings.json</code> 的 <code>teams</code> 记录双方身份及自编策略入口文件的 SHA-256。图形模式较慢时用 <code>--headless</code> 跑分。命令行练习允许平局，不会自动进入淘汰赛加时。</p>
 <h2 id="4--写自己的球队">4 · 写自己的球队</h2>
 <p>复制整个模板目录以保留 SDK。下面以 Python 为例。C++ 将 <code>starters/python</code> 换成 <code>starters/cpp</code>，程序会自动编译。不要直接启动 <code>team.py</code> 或 <code>team.cpp</code>，单独启动的程序会等待比赛输入。</p>
 <pre class="bash"><code>cp -r starters/python my_team

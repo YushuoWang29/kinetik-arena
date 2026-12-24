@@ -29,7 +29,7 @@ if [[ $# == 0 ]]; then
   echo "4a91c49af0d6f0016108b93698782b596c27ccd836937e18e0e36c3347dc602f  $stage/ros.gpg" | sha256sum -c -
   cp "$stage/ros.gpg" .deps/ros.key
   ubuntu="${ARENA_UBUNTU_MIRROR:-https://archive.ubuntu.com/ubuntu}"
-  ros="${ARENA_ROS_MIRROR:-https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu}"
+  ros="${ARENA_ROS_MIRROR:-http://packages.ros.org/ros2/ubuntu}"
   for url in "$ubuntu" "$ros"; do
       [[ "$url" =~ ^https?://[a-zA-Z0-9./_-]+$ ]] || { echo "Invalid APT URL $url" >&2; exit 1; }
   done

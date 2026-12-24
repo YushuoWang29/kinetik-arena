@@ -16,3 +16,6 @@ td:last-child,pre{position:relative;padding-right:86px}
 .copy{position:absolute;top:10px;right:8px;border:1px solid #aac4e1;background:transparent;padding:3px 7px;font-size:12px;border-radius:5px}
 .copy:hover{color:white;background:#005db9}
 @media(max-width:620px){main{margin:0;border-radius:0}article{font-size:15px;padding:25px 5%}td:last-child,pre{padding:10px 10px 40px}.copy{top:auto;bottom:6px}td:first-child,th:first-child{width:30%}td,th{padding-left:3px}header .cta{font-size:12px;min-height:36px;padding:6px 10px}}
+
+
+@media(max-width:360px){td:first-child,th:first-child{width:32%}th{font-size:13px}}

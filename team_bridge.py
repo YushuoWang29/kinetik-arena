@@ -44,7 +44,7 @@ def actions(line, side):
 class TeamProcess:
     """One independent process per side. Read exactly one response per decision."""
     primary = 'a'
-    def __init__(self, side, executable, logfile):
+    def __init__(self, side, executable, logfile, directory):
         self.side = side
         self.logfile = logfile
         file = Path(executable).resolve(strict=True)
@@ -52,7 +52,7 @@ class TeamProcess:
         self.first = True
         with open(logfile, 'ab') as log:
             self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=log, bufsize=0, cwd=file.parent)
+                                         stderr=log, bufsize=0, cwd=directory)
 
     def play(self, poses, ball, now, epoch, red, blue):
         row = observation(self.side, poses, ball, now, epoch, red, blue)

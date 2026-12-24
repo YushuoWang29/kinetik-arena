@@ -59,7 +59,7 @@ python3 arena.py check python cpp</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Ohne grafischen Desktop ergänzt ihr <code>--headless</code>. Jedes Spiel erzeugt einen neuen Zeitstempelordner unter <code>runs/</code>. In <code>outcome.json</code> stehen Ergebnis und Laufzeit. <code>game.jsonl</code> enthält Positionen, Befehle, Tore und Neustarts. Lokale Trainingsspiele dürfen unentschieden enden und haben keine automatische K.-o.-Verlängerung.</p>
+<p>Ohne grafischen Desktop ergänzt ihr <code>--headless</code>. Jedes Spiel erzeugt einen neuen Zeitstempelordner unter <code>runs/</code>. In <code>outcome.json</code> stehen Ergebnis und Laufzeit. <code>game.jsonl</code> enthält Positionen, Befehle, Tore und Neustarts. Unter <code>teams</code> in <code>settings.json</code> stehen die Teams und der SHA-256-Wert eigener Einstiegsdateien. Bei langsamer Grafik hilft <code>--headless</code>. Lokale Trainingsspiele dürfen unentschieden enden und haben keine automatische K.-o.-Verlängerung.</p>
 <h2 id="4--eigenes-team-entwickeln">4 · Eigenes Team entwickeln</h2>
 <p>Kopiert den gesamten Vorlagenordner einschließlich SDK. Für C++ unten <code>starters/python</code> durch <code>starters/cpp</code> ersetzen. Die Kompilierung läuft automatisch. Verwendet das Startprogramm. Ein einzeln gestartetes Team wartet auf Spieldaten.</p>
 <pre class="bash"><code>cp -r starters/python my_team

@@ -26,7 +26,7 @@ bash install.sh
 python3 arena.py check python cpp
 ```
 
-第一条安装系统依赖，下载并校验 **Webots R2025a** 和场景资源，构建 **ROS 2 Humble** 运动节点并自动运行 `doctor.sh`。看到 **Ready.** 后执行第二条。两个 **PASS** 表示 Python 与 C++17 各完成五帧输入输出检查，尚未启动仿真。只改策略时无需重装。
+第一条安装系统依赖，下载并校验 **Webots R2025a** 和场景资源，构建 **ROS 2 Humble** 运动节点并自动运行 `doctor.sh`。看到 **Ready.** 后执行第二条。两个 **PASS** 表示 Python 与 C++17 各完成五帧输入输出检查，尚未启动仿真。只改策略时无需重装。软件源连接失败时，请用[国内镜像安装命令](runtime/SETUP.md)重试。
 
 ## 3 · 与 baseline 开赛
 
@@ -41,7 +41,7 @@ python3 arena.py check python cpp
 | Python · C++ | `python3 arena.py play python cpp` |
 | 两支官方队 | `python3 arena.py play medium high` |
 
-没有图形桌面时加 `--headless`。每场在 `runs/` 下自动新建时间戳目录。`outcome.json` 是比分和耗时，`game.jsonl` 记录六名球员、球、指令、进球与复位。命令行练习允许平局，不会自动进入淘汰赛加时。
+没有图形桌面时加 `--headless`。每场在 `runs/` 下自动新建时间戳目录。`outcome.json` 是比分和耗时，`game.jsonl` 记录六名球员、球、指令、进球与复位。`settings.json` 的 `teams` 记录双方身份及自编策略入口文件的 SHA-256。图形模式较慢时用 `--headless` 跑分。命令行练习允许平局，不会自动进入淘汰赛加时。
 
 ## 4 · 写自己的球队
 

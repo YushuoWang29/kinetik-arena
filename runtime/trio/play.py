@@ -100,8 +100,8 @@ def cleanup(proc):
 def main():
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument('run',type=Path,help='New directory for this match')
-    a.add_argument('--red',choices=LEVELS,default='high')
-    a.add_argument('--blue',choices=LEVELS,default='medium')
+    a.add_argument('--red',choices=(*LEVELS, 'custom'),default='high')
+    a.add_argument('--blue',choices=(*LEVELS, 'custom'),default='medium')
     a.add_argument('--seconds',type=int,default=300)
     a.add_argument('--headless',action='store_true')
     a.add_argument('--capture',type=int,choices=(0,40),default=0,help='40 for 25 fps JPEGs')
@@ -109,7 +109,17 @@ def main():
     args = a.parse_args()
     if not 1<=args.seconds<=300:
         a.error('Expected 1 to 300 simulated seconds')
-    args.red, args.blue = LEVELS[args.red], LEVELS[args.blue]
+    args.teams = {}
+    for side in ('red', 'blue'):
+        name = getattr(args,side)
+        if name=='custom':
+            var='KINETIK_'+side.upper()
+            if not all(os.getenv(var+suffix) for suffix in ('', '_DIR','_META')):
+                a.error('Start a custom team with python3 arena.py play')
+            args.teams[side]=dict(json.loads(os.environ[var+'_META']),kind='custom')
+        else:
+            args.teams[side]=dict(kind='baseline',name=name)
+            setattr(args,side,LEVELS[name])
     args.width, args.motor, args.torque = 1280, 2., 1.6
     args.dt, args.pace, args.drag = 8, .54, .18
     args.balanced = args.board = args.continuous = args.recovery = args.power = True

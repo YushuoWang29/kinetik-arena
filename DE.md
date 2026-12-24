@@ -41,7 +41,7 @@ Wählt einen Befehl. **Rot steht zuerst, Blau danach.** Startet mit 30 Sekunden.
 | Python · C++ | `python3 arena.py play python cpp` |
 | Zwei Baselines | `python3 arena.py play medium high` |
 
-Ohne grafischen Desktop ergänzt ihr `--headless`. Jedes Spiel erzeugt einen neuen Zeitstempelordner unter `runs/`. In `outcome.json` stehen Ergebnis und Laufzeit. `game.jsonl` enthält Positionen, Befehle, Tore und Neustarts. Lokale Trainingsspiele dürfen unentschieden enden und haben keine automatische K.-o.-Verlängerung.
+Ohne grafischen Desktop ergänzt ihr `--headless`. Jedes Spiel erzeugt einen neuen Zeitstempelordner unter `runs/`. In `outcome.json` stehen Ergebnis und Laufzeit. `game.jsonl` enthält Positionen, Befehle, Tore und Neustarts. Unter `teams` in `settings.json` stehen die Teams und der SHA-256-Wert eigener Einstiegsdateien. Bei langsamer Grafik hilft `--headless`. Lokale Trainingsspiele dürfen unentschieden enden und haben keine automatische K.-o.-Verlängerung.
 
 ## 4 · Eigenes Team entwickeln
 

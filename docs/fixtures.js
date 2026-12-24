@@ -167,6 +167,7 @@
     const stages = [el('div','fx-stage'),el('div','fx-stage fx-stage-ko')];
     const grid = el('div','fx-groups');
     stages[0].append(el('div','fx-advance',t('advance')), grid);
+    const slot = label => [label[0]+' 组签位 '+label[1], label[0]+' · Slot '+label[1],label[0]+' · Los '+label[1]][loc];
     const keys = ['played','won','tied','lost','goals','gd','pts'];
     for (const {key,games:rounds,rows,unresolved} of tables) {
       const group = el('div','fx-group');
@@ -181,7 +182,7 @@
         const tr = body.insertRow();
         const waiting = !row.name;
         const rank = el('td','fx-rank',row.rank ?? '–');
-        const name = el('th','fx-team',row.name || row.label);
+        const name = el('th','fx-team',row.name || slot(row.label));
         name.scope = 'row';
         if (waiting) tr.classList.add('fx-unknown');
         if (row.through) {
@@ -201,10 +202,10 @@
       const list = el('div','fx-list');
       for (const g of rounds) {
         const item = fixture(g,'fx-pair');
-        item.prepend(el('span','fx-id',g.id),
-          el('span','fx-left',g.teams[0] || g.placeholders[0]),
+        item.prepend(el('span','fx-id',g.id[0]+'-M'+g.id[1]),
+          el('span','fx-left',g.teams[0] || slot(g.placeholders[0])),
           el('b','fx-score',g.score ? g.score.join(' – ') : 'vs'),
-          el('span','fx-right',g.teams[1] || g.placeholders[1]));
+          el('span','fx-right',g.teams[1] || slot(g.placeholders[1])));
         list.append(item);
       }
       group.append(list);
