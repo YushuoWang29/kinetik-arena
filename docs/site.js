@@ -15,6 +15,7 @@
     advanceText:['Four groups of three play a single round robin. The top two in each group advance to the quarter-finals. The losing semi-finalists play for third place.','Vier Dreiergruppen spielen jeder gegen jeden. Die ersten beiden jeder Gruppe erreichen das Viertelfinale. Die Halbfinalverlierer spielen um Platz drei.'],
     full:['Full rulebook','Regelwerk'],zip:['Download starter','Vorlage laden'],
     all:['Download full kit','Komplettpaket laden'],levels:['Get all three levels','Alle drei Stufen laden'],
+    choose:['Each starter includes the full kit. Choose one download.','Jedes Paket enthält die komplette Umgebung. Ein Download genügt.'],
     setup:['Ubuntu 22.04 · ROS 2 Humble · Webots R2025a','Ubuntu 22.04 · ROS 2 Humble · Webots R2025a'],
     guide:['Setup & first match','Installation & erstes Spiel']
   };
@@ -30,7 +31,7 @@
   function render(){
     window.Fixtures.render(root,labels[language]);
     $('[data-pdf]').href='./rulebook-'+labels[language]+'.pdf';
-    $('[data-guide]').href='https://github.com/YushuoWang29/kinetik-arena'+['#readme','/blob/main/EN.md','/blob/main/DE.md'][language];
+    $('[data-guide]').href='./guide-'+labels[language]+'.html';
   }
   function change(index) {
     language=index;

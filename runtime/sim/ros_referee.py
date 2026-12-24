@@ -59,7 +59,7 @@ class RosReferee:
         for p in pair:
             self.stop[p].publish(Twist())
             # The original reset_motion service rejects a running kick or dynup.
-            # Cancel those goals before retrying a reset, without stopping the other end.
+            # Cancel those goals before retrying a reset for all six players.
             futures = [c.call_async(CancelGoal.Request()) for c in self.cancel[p]]
             self.pending[p] = (self.at, futures, None)
 

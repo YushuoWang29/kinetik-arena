@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'">
+<title>KINETIK Arena · 安装与对战指南</title>
+<link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./style.css?v=31"><link rel="stylesheet" href="./guide.css">
+<script src="./guide.js" defer></script></head>
+<body><header><div class="wrap mast"><a href="./?lang=zh" class="brand"><img src="logo.svg" alt="">KINETIK <em>Arena</em></a>
+<a class="cta primary" href="./downloads/KINETIK-3v3.zip" download>下载完整开发包</a></div></header>
+<main><article><h1>安装与对战指南</h1>
+<p><a href="guide-zh.html">中文</a> · <a href="guide-en.html">English</a> · <a href="guide-de.html">Deutsch</a> · <a href="./?lang=zh">赛事官网</a> · <a href="rulebook-zh.pdf">规则书</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/PLAYER_API.md">球员接口</a></p>
+<p><strong>一个函数控制一支球队。</strong> 打开 <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/python/team.py">Python</a> 或 <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/cpp/team.cpp">C++</a>，修改 <code>decide</code> 就可以指挥两名前锋和门将。六台机器人共用一个球。门将、跑位、传球、射门都由你决定，步态与倒地起身由运行环境处理。</p>
+<h2 id="1--准备-ubuntu">1 · 准备 Ubuntu</h2>
+<p>使用 <strong>Ubuntu 22.04 x86_64</strong>，预留约 <strong>10 GB</strong> 磁盘空间。第一次安装需要联网和 sudo 权限。请用普通用户打开新终端，退出 Conda 和其他 ROS 工作区。用本地可信代码即可练习，无需注册、邀请码或云主机。</p>
+<p><strong>已下载 ZIP</strong> 时，只解压一个包到主目录。每个下载都带有运行环境源码、两份模板和三档对手。打开解压后包含 <code>arena.py</code> 的目录，在此处启动终端。路径中不要有空格或冒号，直接进入第 2 步。</p>
+<p><strong>从 GitHub 开始</strong> 时，在终端执行以下命令。</p>
+<pre class="bash"><code>sudo apt update
+sudo apt install -y git
+git clone --depth 1 https://github.com/YushuoWang29/kinetik-arena.git ~/kinetik
+cd ~/kinetik</code></pre>
+<h2 id="2--安装并检查">2 · 安装并检查</h2>
+<pre class="bash"><code>bash install.sh
+python3 arena.py check python cpp</code></pre>
+<p>第一条安装系统依赖，下载并校验 <strong>Webots R2025a</strong> 和场景资源，构建 <strong>ROS 2 Humble</strong> 运动节点并自动运行 <code>doctor.sh</code>。看到 <strong>Ready.</strong> 后执行第二条。两个 <strong>PASS</strong> 表示 Python 与 C++17 各完成五帧输入输出检查，尚未启动仿真。只改策略时无需重装。</p>
+<h2 id="3--与-baseline-开赛">3 · 与 baseline 开赛</h2>
+<p>挑一行运行。<strong>第一个队名为红队，第二个为蓝队。</strong> 先试 30 秒，去掉 <code>--seconds 30</code> 即为完整的 <strong>5 分钟仿真赛</strong>。Webots 窗口会在比赛结束后自动关闭，终端输出比分。</p>
+<table>
+<thead>
+<tr>
+<th>对阵</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python · 初级</td>
+<td><code>python3 arena.py play python low --seconds 30</code></td>
+</tr>
+<tr>
+<td>C++ · 中级</td>
+<td><code>python3 arena.py play cpp medium --seconds 30</code></td>
+</tr>
+<tr>
+<td>Python · 高级</td>
+<td><code>python3 arena.py play python high</code></td>
+</tr>
+<tr>
+<td>C++ · 高级</td>
+<td><code>python3 arena.py play cpp high</code></td>
+</tr>
+<tr>
+<td>Python · C++</td>
+<td><code>python3 arena.py play python cpp</code></td>
+</tr>
+<tr>
+<td>两支官方队</td>
+<td><code>python3 arena.py play medium high</code></td>
+</tr>
+</tbody>
+</table>
+<p>没有图形桌面时加 <code>--headless</code>。每场在 <code>runs/</code> 下自动新建时间戳目录。<code>outcome.json</code> 是比分和耗时，<code>game.jsonl</code> 记录六名球员、球、指令、进球与复位。命令行练习允许平局，不会自动进入淘汰赛加时。</p>
+<h2 id="4--写自己的球队">4 · 写自己的球队</h2>
+<p>复制整个模板目录以保留 SDK。下面以 Python 为例。C++ 将 <code>starters/python</code> 换成 <code>starters/cpp</code>，程序会自动编译。不要直接启动 <code>team.py</code> 或 <code>team.cpp</code>，单独启动的程序会等待比赛输入。</p>
+<pre class="bash"><code>cp -r starters/python my_team
+python3 arena.py check ./my_team
+python3 arena.py play ./my_team medium --seed 3</code></pre>
+<p>从修改接应点开始。把 <code>decide</code> 里接应队员的 <code>s.bx-.36</code> 改成 <code>s.bx+.30</code>，保存后重新执行最后两行，观察他是否从球后接应变成前插。己方始终向 <strong>+X</strong> 进攻。不要往标准输出打印调试信息，日志写到标准错误。</p>
+<ul>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/python/README.md">Python</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/cpp/README.md">C++17</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/PLAYER_API.md">坐标、字段与动作限制</a></li>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/BASELINE.md">三档 baseline 与对战</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/packages.txt">依赖清单</a></li>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/SETUP.md">安装排障、换源、录像</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/NOTICE.md">第三方资源</a></li>
+</ul>
+<p>遇到问题先运行 <code>bash doctor.sh</code>。看不到窗口时试 <code>python3 arena.py play python low --headless --seconds 5</code>。编译错误请看终端中的文件名和行号。启动异常时检查该场目录中的 <code>webots.log</code>、<code>motion.log</code> 和本队的 <code>red.log</code> 或 <code>blue.log</code>。</p>
+</article></main>
+<footer><div class="wrap"><a href="./?lang=zh">← KINETIK Arena</a><a href="https://github.com/YushuoWang29/kinetik-arena">GitHub ↗</a></div></footer></body></html>

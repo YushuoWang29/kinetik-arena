@@ -19,8 +19,8 @@ window.KinetikEnvelope=async function(record){
   'use strict';
   const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
   const dialog=$('#entry'),form=$('#entry form'), list=$('#roster'), status=$('#entry-result');
-  const lock=$('#lock'), apply=$('#apply');
-  const {repo,count,icon:picker,sha,lockInvite,irreversible}=form.elements;
+  const apply=$('#apply');
+  const {repo,count,icon:picker}=form.elements;
   let language=0, mode='register', custom='', pictureId=0, changeId=0, sending=false;
   const t=(...v)=>v[language];
   const labels={
@@ -32,11 +32,6 @@ window.KinetikEnvelope=async function(record){
     badge:['队徽','Team logo','Teamlogo'],
     privacy:['队长在本队私有仓库创建加密报名 Issue。请保留邀请码。只公开队名、队徽、人数和代表方。','The captain submits the encrypted issue in the private team repository. Keep the invitation code. Only team name, logo, size and country are public.','Die Teamleitung stellt das verschlüsselte Issue im privaten Repository ein. Hebt den Einladungscode auf. Öffentlich sind nur Teamname, Logo, Größe und Land.'],
     auto:['只在你们的私有仓库保存策略和版本。用参赛资料中的开发包在 Ubuntu 本地对战。','Keep team code and versions in your private repository. Run practice matches locally with the Ubuntu kit.','Speichert eure Strategie im privaten Repository. Spielt mit dem Ubuntu-Paket lokal gegen die Baseline.'],
-    lockTitle:['队长锁定正式赛版本','Captain · Lock tournament version','Teamleitung · Turnierversion festlegen'],
-    lockHelp:['用报名时的 GitHub 账号，选择已完成基线试跑的提交。仅在 GitHub 创建 Issue 后，系统才处理最新请求。锁定成功后，该提交会出现 KINETIK Arena / Tournament 状态。','Use the captain’s original GitHub account and a commit that completed a baseline match. Only the latest request is processed, after you create the issue on GitHub. Check the commit for KINETIK Arena / Tournament to confirm the lock.','Nutzt das GitHub-Konto der Anmeldung und einen Commit mit abgeschlossenem Baseline-Spiel. Erst nach dem Anlegen des Issues auf GitHub wird die neueste Anfrage bearbeitet. Bei Erfolg zeigt der Commit den Status KINETIK Arena / Tournament.'],
-    sha:['提交 SHA（完整 40 位）','Full commit SHA (40 characters)','Vollständige Commit-SHA (40 Zeichen)'],
-    lockInvite:['建队时的赛事邀请码（12 位）','Original team invitation code (12 characters)','Ursprünglicher Einladungscode (12 Zeichen)'],
-    irreversible:['确认所有正式比赛使用此版本。锁定后不可更改。','I confirm this version for every tournament match. The lock cannot be undone.','Ich wähle diese Version für alle Turnierspiele. Die Wahl ist endgültig.']
   };
   const names=[];
   const slug=value=>{
@@ -74,34 +69,20 @@ window.KinetikEnvelope=async function(record){
     }
     plus.onclick=()=>picker.click();group.append(plus);
   }
-  function clearLock(){
-    sha.value='';lockInvite.value='';irreversible.checked=false;
-  }
   function reset(){
     ++changeId;status.textContent='';$('#send').hidden=true;
     $('#confirm').removeAttribute('href');$('#send textarea').value='';
     const path=slug(repo.value), base='https://github.com/'+path;
     $('#collab').hidden=!path;
-    lock.hidden=true;
-    $('#results').hidden=true;
     $('#repo-links').hidden=mode!=='team'||!path;
-    if(lock.hidden)lock.open=false;
-    const locking=lock.open&&!lock.hidden;
-    for(const input of [sha,lockInvite,irreversible])input.disabled=!locking;
-    apply.hidden=mode!=='register'&&!locking;
-    apply.textContent=locking?t('加密锁版请求','Encrypt lock request','Anfrage verschlüsseln'):
-      t('加密报名信息','Encrypt registration','Anmeldung verschlüsseln');
-    for(const [id,suffix] of Object.entries({collab:'/settings/access',upload:'/upload/main',versions:'/commits/main/',results:'/releases'})){
+    apply.hidden=mode!=='register';
+    apply.textContent=t('加密报名信息','Encrypt registration','Anmeldung verschlüsseln');
+    for(const [id,suffix] of Object.entries({collab:'/settings/access',upload:'/upload/main',versions:'/commits/main/'})){
       const link=$('#'+id);
       if(path)link.href=base+suffix;else link.removeAttribute('href');
     }
     if(mode==='team'&&repo.value&&!path)status.textContent=badRepo();
   }
-  lock.ontoggle=()=>{
-    if(mode!=='team'||!dialog.open)return;
-    if(!lock.open)clearLock();
-    reset();
-  };
   const badRepo=()=>t('请输入本队仓库首页链接。','Enter your team repository URL.','Gebt die URL eures Team-Repositorys ein.');
   function display(which){
     mode=which;
@@ -118,7 +99,7 @@ window.KinetikEnvelope=async function(record){
   $('#dismiss').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     ++pictureId;custom='';names.length=0;list.replaceChildren();$('#badges').replaceChildren();
-    form.reset();lock.open=false;clearLock();
+    form.reset();
     form.elements.invite.value='';form.elements.team.value='';count.value='2';repo.value=remembered;
     apply.disabled=false;reset();
   };
@@ -137,9 +118,8 @@ window.KinetikEnvelope=async function(record){
   form.addEventListener('input',e=>{
     if(e.target===repo){
       if(!repo.value.trim())remember();
-      lock.open=false;clearLock();
+
     }
-    if(e.target===sha||e.target===lockInvite)irreversible.checked=false;
     if(e.target.name==='badge')$('#custom-badge').setAttribute('aria-pressed','false');
     reset();
   });
@@ -174,26 +154,16 @@ window.KinetikEnvelope=async function(record){
   const printable=value=>value.trim().replace(/\p{Zs}/gu,' ');
   form.onsubmit=async e=>{
     e.preventDefault();
-    const locking=mode==='team';
-    if(sending||apply.disabled||(locking&&(!lock.open||lock.hidden)))return;
+    if(sending||apply.disabled||mode!=='register')return;
     const path=slug(repo.value);
     reset();
     if(!path){status.textContent=badRepo();return;}
-    const invite=(locking?lockInvite:form.elements.invite).value.trim().toUpperCase();
+    const invite=form.elements.invite.value.trim().toUpperCase();
     if(!/^[A-F0-9]{12}$/.test(invite)){
       status.textContent=t('请检查 12 位赛事邀请码。','Check your 12-character code.','Bitte den 12-stelligen Code prüfen.');return;
     }
     let record;
-    if(locking){
-      const commit=sha.value.trim().toLowerCase();
-      if(!/^[a-f0-9]{40}$/.test(commit)){
-        status.textContent=t('请粘贴完整的 40 位提交 SHA。','Paste the full 40-character commit SHA.','Bitte die vollständige Commit-SHA mit 40 Zeichen einfügen.');return;
-      }
-      if(!irreversible.checked){
-        status.textContent=t('请确认锁定后不可更改。','Confirm the lock is final.','Bitte die endgültige Wahl bestätigen.');return;
-      }
-      record={repo:path,invite,lock:commit};
-    }else{
+    {
       const team=printable(form.elements.team.value),roster=[...list.children].map(el=>printable(el.value));
       if([...team].length<2||roster.length!==count.valueAsNumber||roster.some(s=>!s)||[team,...roster].some(s=>/[\p{C}\p{Zl}\p{Zp}]/u.test(s))){
         status.textContent=t('请补全队名和名单。','Complete your team name and roster.','Bitte Teamname und Liste vervollständigen.');return;
@@ -207,7 +177,7 @@ window.KinetikEnvelope=async function(record){
       const body=await window.KinetikEnvelope(record);
       if(id!==changeId)return;
       if(body.length>60000)throw Error();
-      const title=locking?'KINETIK Arena / Lock':'KINETIK Arena / Registration';
+      const title='KINETIK Arena / Registration';
       const base='https://github.com/'+path+'/issues/new?title='+encodeURIComponent(title);
       const full=base+'&body='+encodeURIComponent(body), short=full.length<1900;
       $('#confirm').href=short?full:base;
@@ -260,6 +230,5 @@ window.KinetikEnvelope=async function(record){
     $('#confirm').textContent=t('前往 GitHub 确认','Confirm on GitHub','Auf GitHub bestätigen');
     $('#upload').textContent=t('在 GitHub 上传代码','Upload on GitHub','Auf GitHub hochladen');
     $('#versions').textContent=t('版本记录','Version history','Versionsverlauf');
-    $('#results').textContent=t('回放与日志','Replays and logs','Videos und Protokolle');
   };
 })();

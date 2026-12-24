@@ -114,3 +114,15 @@ footer .wrap{justify-content:space-between;flex-wrap:wrap;gap:14px;padding-block
 }
 @media(max-width:360px){.brand{font-size:16px}.mast{gap:10px}.languages button{font-size:12px;min-width:25px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.shot,.shot img{transition:none}.shot img{transform:none!important}}
+
+
+@media(max-width:740px){
+ header nav:lang(zh){justify-content:space-between;gap:6px}
+ header nav:not(:lang(zh)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
+ header nav:not(:lang(zh)) a{white-space:normal;line-height:1.35}
+}
+@media(max-width:355px){header nav:lang(zh){font-size:12px}}
+@media(min-width:1850px){.gallery{width:100%}.shot img{object-position:center 51%}}
+
+
+.downloads p{margin:0;color:var(--muted);font-size:14px;border-bottom:1px solid var(--rule);padding-bottom:12px}

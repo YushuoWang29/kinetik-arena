@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'">
+<title>KINETIK Arena · Setup & first match</title>
+<link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./style.css?v=31"><link rel="stylesheet" href="./guide.css">
+<script src="./guide.js" defer></script></head>
+<body><header><div class="wrap mast"><a href="./?lang=en" class="brand"><img src="logo.svg" alt="">KINETIK <em>Arena</em></a>
+<a class="cta primary" href="./downloads/KINETIK-3v3.zip" download>Download full kit</a></div></header>
+<main><article><h1>Setup & first match</h1>
+<p><a href="guide-zh.html">中文</a> · <a href="guide-en.html">English</a> · <a href="guide-de.html">Deutsch</a> · <a href="./?lang=en">Competition</a> · <a href="rulebook-en.pdf">Rules</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/PLAYER_API.md">Player API</a></p>
+<p><strong>One function controls your team.</strong> Edit <code>decide</code> in <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/python/team.py">Python</a> or <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/cpp/team.cpp">C++</a>. Your two forwards and goalkeeper play with one shared ball. You choose positioning, passes and shots. The runtime handles walking and recovery.</p>
+<h2 id="1--prepare-ubuntu">1 · Prepare Ubuntu</h2>
+<p>Use <strong>Ubuntu 22.04 x86_64</strong> with about <strong>10 GB</strong> free. Initial setup requires internet and sudo. Open a new terminal as a normal user outside Conda or other ROS workspaces. Practice locally with trusted code. No sign-up, invitation or cloud machine is required.</p>
+<p><strong>Already have a ZIP?</strong> Extract one package under your home directory. Each includes the runtime source, both starters and all three opponents. Open a terminal in the extracted directory containing <code>arena.py</code>. Avoid spaces and colons in the path. Go to step 2.</p>
+<p><strong>Starting from GitHub?</strong> Run the following commands.</p>
+<pre class="bash"><code>sudo apt update
+sudo apt install -y git
+git clone --depth 1 https://github.com/YushuoWang29/kinetik-arena.git ~/kinetik
+cd ~/kinetik</code></pre>
+<h2 id="2--install-and-check">2 · Install and check</h2>
+<pre class="bash"><code>bash install.sh
+python3 arena.py check python cpp</code></pre>
+<p>The installer gets system packages, downloads and verifies <strong>Webots R2025a</strong> and world assets, builds the <strong>ROS 2 Humble</strong> motion nodes and runs <code>doctor.sh</code>. Wait for <strong>Ready.</strong> before the second command. Two <strong>PASS</strong> results confirm five test frames in Python and C++17. Physics starts in step 3. Reinstalling is unnecessary for strategy edits.</p>
+<h2 id="3--play-a-baseline">3 · Play a baseline</h2>
+<p>Choose one command. <strong>Red comes first, blue second.</strong> Start with 30 seconds. Omit <code>--seconds 30</code> for <strong>five simulated minutes</strong>. Webots closes at full time and the score appears in the terminal.</p>
+<table>
+<thead>
+<tr>
+<th>Match</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python · Low</td>
+<td><code>python3 arena.py play python low --seconds 30</code></td>
+</tr>
+<tr>
+<td>C++ · Medium</td>
+<td><code>python3 arena.py play cpp medium --seconds 30</code></td>
+</tr>
+<tr>
+<td>Python · High</td>
+<td><code>python3 arena.py play python high</code></td>
+</tr>
+<tr>
+<td>C++ · High</td>
+<td><code>python3 arena.py play cpp high</code></td>
+</tr>
+<tr>
+<td>Python · C++</td>
+<td><code>python3 arena.py play python cpp</code></td>
+</tr>
+<tr>
+<td>Two baselines</td>
+<td><code>python3 arena.py play medium high</code></td>
+</tr>
+</tbody>
+</table>
+<p>Add <code>--headless</code> without a graphical desktop. Each game gets a new timestamped folder in <code>runs/</code>. Read <code>outcome.json</code> for scores and timing and <code>game.jsonl</code> for player and ball states, commands, goals and restarts. Local practice allows draws and does not start knockout overtime.</p>
+<h2 id="4--make-your-team">4 · Make your team</h2>
+<p>Copy the whole starter directory, including its SDK. For C++, replace <code>starters/python</code> with <code>starters/cpp</code> below. Compilation is automatic. Use the launcher. An isolated team process waits for game input.</p>
+<pre class="bash"><code>cp -r starters/python my_team
+python3 arena.py check ./my_team
+python3 arena.py play ./my_team medium --seed 3</code></pre>
+<p>Try changing the support target in <code>decide</code> from <code>s.bx-.36</code> to <code>s.bx+.30</code>. Save, rerun the last two commands and watch the support player move ahead of the ball. Your team always attacks towards <strong>+X</strong>. Log to stderr. The SDK owns stdout.</p>
+<ul>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/python/README.md">Python</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/cpp/README.md">C++17</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/PLAYER_API.md">Coordinates, fields &amp; limits</a></li>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/BASELINE.md">Baseline guide</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/packages.txt">Packages</a></li>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/SETUP.md">Troubleshooting, mirrors &amp; recording</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/NOTICE.md">Credits</a></li>
+</ul>
+<p>Run <code>bash doctor.sh</code> first when troubleshooting. Without a window, try <code>python3 arena.py play python low --headless --seconds 5</code>. Compiler diagnostics include file names and lines. For launch failures check <code>webots.log</code>, <code>motion.log</code> and your <code>red.log</code> or <code>blue.log</code> in that match folder.</p>
+</article></main>
+<footer><div class="wrap"><a href="./?lang=en">← KINETIK Arena</a><a href="https://github.com/YushuoWang29/kinetik-arena">GitHub ↗</a></div></footer></body></html>

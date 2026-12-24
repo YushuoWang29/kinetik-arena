@@ -6,6 +6,7 @@ on:
       - 'team_bridge.py'
       - 'starters/**'
       - 'runtime/**'
+      - 'docs/downloads/*.zip'
       - 'ros/**'
       - '*.sh'
       - '.github/workflows/practice.yml'
@@ -19,17 +20,27 @@ jobs:
   controllers:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: /usr/bin/python3 arena.py check python cpp
   local-game:
     runs-on: ubuntu-22.04
     timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: KINETIK-3v3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Verify all downloads and unpack the public kit
+        working-directory: .
+        run: |
+          (cd docs/downloads && sha256sum --check SHA256SUMS)
+          for z in docs/downloads/*.zip; do unzip -tq "$z"; done
+          unzip -q docs/downloads/KINETIK-3v3.zip
+          for p in starters ros runtime arena.py team_bridge.py install.sh run.sh doctor.sh; do diff -qr "$p" "KINETIK-3v3/$p"; done
       - name: Set up Ubuntu
         run: bash install.sh
         env:
@@ -40,15 +51,16 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
-          /usr/bin/python3 arena.py play python low --headless --seconds 3 --out runs/python
-          /usr/bin/python3 arena.py play cpp high --headless --seconds 3 --out runs/cpp
+          xvfb-run -a -s "-screen 0 1280x720x24" /usr/bin/python3 arena.py play python low --seconds 10 --out runs/python
+          /usr/bin/python3 arena.py play cpp high --headless --seconds 10 --out runs/cpp
           /usr/bin/python3 - <<'PY'
           import json,pathlib
           for name in ['python','cpp']:
               p=pathlib.Path('runs')/name
-              assert json.loads((p/'outcome.json').read_text())['seconds']==3
+              assert json.loads((p/'outcome.json').read_text())['seconds']==10
               rows=list(map(json.loads,(p/'game.jsonl').read_text().splitlines()))
-              assert rows[-1]['t']==3000 and len(rows[-1]['players'])==6
+              assert rows[-1]['t']==10000 and len(rows[-1]['players'])==6
+              assert any(r['players']['ra']!=rows[0]['players']['ra'] for r in rows)
               assert any(r['walk'].get('ra') and any(r['walk']['ra']) for r in rows)
           PY
       - name: Logs on failure

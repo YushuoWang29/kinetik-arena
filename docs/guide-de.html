@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'">
+<title>KINETIK Arena · Installation und erstes Spiel</title>
+<link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./style.css?v=31"><link rel="stylesheet" href="./guide.css">
+<script src="./guide.js" defer></script></head>
+<body><header><div class="wrap mast"><a href="./?lang=de" class="brand"><img src="logo.svg" alt="">KINETIK <em>Arena</em></a>
+<a class="cta primary" href="./downloads/KINETIK-3v3.zip" download>Komplettpaket laden</a></div></header>
+<main><article><h1>Installation und erstes Spiel</h1>
+<p><a href="guide-zh.html">中文</a> · <a href="guide-en.html">English</a> · <a href="guide-de.html">Deutsch</a> · <a href="./?lang=de">Turnier</a> · <a href="rulebook-de.pdf">Regelwerk</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/PLAYER_API.md">Spieler-API</a></p>
+<p><strong>Eine Funktion steuert euer Team.</strong> Bearbeitet <code>decide</code> in <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/python/team.py">Python</a> oder <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/cpp/team.cpp">C++</a>. Zwei Stürmer und ein Torwart spielen mit einem gemeinsamen Ball. Ihr entscheidet über Laufwege, Pässe und Schüsse. Die Laufsteuerung und das Aufstehen übernimmt die Simulation.</p>
+<h2 id="1--ubuntu-vorbereiten">1 · Ubuntu vorbereiten</h2>
+<p>Verwendet <strong>Ubuntu 22.04 x86_64</strong> mit etwa <strong>10 GB</strong> freiem Speicher. Für die Ersteinrichtung braucht ihr Internet und sudo. Öffnet als normale Benutzer ein Terminal außerhalb von Conda und anderen ROS-Umgebungen. Für das lokale Training mit vertrauenswürdigem Code braucht ihr weder Anmeldung noch Einladung oder Cloud-Rechner.</p>
+<p><strong>ZIP bereits heruntergeladen?</strong> Entpackt ein Paket im eigenen Home-Verzeichnis. Jedes Paket enthält den Quellcode der Laufzeitumgebung, beide Vorlagen und alle drei Gegner. Öffnet ein Terminal im Ordner mit <code>arena.py</code>. Vermeidet Leerzeichen und Doppelpunkte im Pfad. Weiter mit Schritt 2.</p>
+<p><strong>Start über GitHub</strong> — führt diese Befehle aus.</p>
+<pre class="bash"><code>sudo apt update
+sudo apt install -y git
+git clone --depth 1 https://github.com/YushuoWang29/kinetik-arena.git ~/kinetik
+cd ~/kinetik</code></pre>
+<h2 id="2--installieren-und-prüfen">2 · Installieren und prüfen</h2>
+<pre class="bash"><code>bash install.sh
+python3 arena.py check python cpp</code></pre>
+<p>Das Skript installiert Systempakete, lädt <strong>Webots R2025a</strong> und die Szenendaten mit Prüfsummenprüfung, baut die Bewegungsknoten für <strong>ROS 2 Humble</strong> und startet <code>doctor.sh</code>. Wartet auf <strong>Ready.</strong> und führt danach den zweiten Befehl aus. Zweimal <strong>PASS</strong> bestätigt je fünf Eingabeschritte für Python und C++17. Die Simulation startet in Schritt 3. Strategieänderungen erfordern keine Neuinstallation.</p>
+<h2 id="3--gegen-die-baseline-antreten">3 · Gegen die Baseline antreten</h2>
+<p>Wählt einen Befehl. <strong>Rot steht zuerst, Blau danach.</strong> Startet mit 30 Sekunden. Ohne <code>--seconds 30</code> dauert das Spiel <strong>fünf Simulationsminuten</strong>. Webots schließt sich am Ende. Das Ergebnis erscheint im Terminal.</p>
+<table>
+<thead>
+<tr>
+<th>Begegnung</th>
+<th>Befehl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python · Einfach</td>
+<td><code>python3 arena.py play python low --seconds 30</code></td>
+</tr>
+<tr>
+<td>C++ · Mittel</td>
+<td><code>python3 arena.py play cpp medium --seconds 30</code></td>
+</tr>
+<tr>
+<td>Python · Schwer</td>
+<td><code>python3 arena.py play python high</code></td>
+</tr>
+<tr>
+<td>C++ · Schwer</td>
+<td><code>python3 arena.py play cpp high</code></td>
+</tr>
+<tr>
+<td>Python · C++</td>
+<td><code>python3 arena.py play python cpp</code></td>
+</tr>
+<tr>
+<td>Zwei Baselines</td>
+<td><code>python3 arena.py play medium high</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ohne grafischen Desktop ergänzt ihr <code>--headless</code>. Jedes Spiel erzeugt einen neuen Zeitstempelordner unter <code>runs/</code>. In <code>outcome.json</code> stehen Ergebnis und Laufzeit. <code>game.jsonl</code> enthält Positionen, Befehle, Tore und Neustarts. Lokale Trainingsspiele dürfen unentschieden enden und haben keine automatische K.-o.-Verlängerung.</p>
+<h2 id="4--eigenes-team-entwickeln">4 · Eigenes Team entwickeln</h2>
+<p>Kopiert den gesamten Vorlagenordner einschließlich SDK. Für C++ unten <code>starters/python</code> durch <code>starters/cpp</code> ersetzen. Die Kompilierung läuft automatisch. Verwendet das Startprogramm. Ein einzeln gestartetes Team wartet auf Spieldaten.</p>
+<pre class="bash"><code>cp -r starters/python my_team
+python3 arena.py check ./my_team
+python3 arena.py play ./my_team medium --seed 3</code></pre>
+<p>Ändert das Ziel für den freilaufenden Spieler in <code>decide</code> von <code>s.bx-.36</code> auf <code>s.bx+.30</code>. Speichert und wiederholt die letzten beiden Befehle. Beobachtet, ob er nun vor den Ball läuft. Die eigene Mannschaft greift stets in Richtung <strong>+X</strong> an. Schreibt Diagnosen nach stderr. Das SDK nutzt stdout.</p>
+<ul>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/python/README.md">Python</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/starters/cpp/README.md">C++17</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/PLAYER_API.md">Koordinaten, Felder und Grenzen</a></li>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/BASELINE.md">Baseline-Leitfaden</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/packages.txt">Paketliste</a></li>
+<li><a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/SETUP.md">Fehlersuche, Paketquellen und Aufnahme</a> · <a href="https://github.com/YushuoWang29/kinetik-arena/blob/main/runtime/NOTICE.md">Quellen</a></li>
+</ul>
+<p>Bei Problemen zuerst <code>bash doctor.sh</code> ausführen. Ohne Fenster hilft <code>python3 arena.py play python low --headless --seconds 5</code>. Compilerfehler enthalten Datei und Zeile. Prüft bei Startproblemen <code>webots.log</code>, <code>motion.log</code> und eure <code>red.log</code> oder <code>blue.log</code> im Spielordner.</p>
+</article></main>
+<footer><div class="wrap"><a href="./?lang=de">← KINETIK Arena</a><a href="https://github.com/YushuoWang29/kinetik-arena">GitHub ↗</a></div></footer></body></html>
